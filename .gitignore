@@ -1,0 +1,48 @@
+# Original & private Aadhaar datasets (never track or upload)
+aadhar/
+Aadhar autofulfill.csv
+data/private/
+data/private_eval/
+data/raw/
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.bmp
+*.webp
+*.pdf
+
+# Explicit exceptions for sanitized synthetic fixtures
+!data/
+!data/synthetic/
+!data/synthetic/**
+
+# Pipeline outputs, mismatch logs, and generated CSVs
+output/
+reports/*.csv
+*.log
+
+# Credentials and local secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large model weights and binaries
+frozen_east_text_detection.pb
+*.pb
+*.onnx
+*.pt
+*.pth
