@@ -1,0 +1,21 @@
+{
+  "dataset_name": "synthetic_aadhaar_like_test_fixtures",
+  "is_synthetic": true,
+  "contains_real_pii": false,
+  "seed": 42,
+  "total_documents": 22,
+  "unique_entities": 21,
+  "category_counts": {
+    "clean": 2,
+    "gender_edge_case": 1,
+    "date_format": 3,
+    "name_edge_case": 2,
+    "tilted": 3,
+    "noisy": 3,
+    "ocr_failure": 2,
+    "invalid_identifier": 4,
+    "duplicate_entity": 2
+  },
+  "ground_truth_file": "ground_truth.csv",
+  "images_dir": "images"
+}

@@ -1,0 +1,23 @@
+filename,entity_id,name,dob,aadhaar,gender,scenario,category,expected_verhoeff_valid,is_synthetic,notes
+synth_001.png,ENT_SYNTH_001,Aarav Testuser,14/05/1992,999000000011,Male,clean_male_baseline,clean,true,true,Canonical clean synthetic male fixture.
+synth_002.png,ENT_SYNTH_002,Priya Demofixture,22/11/1988,999000000024,Female,clean_female_baseline,clean,true,true,Canonical clean synthetic female fixture; guards 'female' vs 'male' match ordering.
+synth_003.png,ENT_SYNTH_003,Ananya Sample,03/09/1995,999000000030,Female,female_case_and_separator,gender_edge_case,true,true,Mixed/uppercase Female token with separator.
+synth_004.png,ENT_SYNTH_004,Vikram Placeholder,07-03-1991,999000000048,Male,dob_hyphenated,date_format,true,true,Hyphen-delimited DD-MM-YYYY date format.
+synth_005.png,ENT_SYNTH_005,Meera Yearonly,1979,999000000053,Female,dob_year_only,date_format,true,true,Year-of-birth-only layout (no day/month).
+synth_006.png,ENT_SYNTH_006,Rohan IssueDateTrap,19/08/1990,999000000069,Male,dob_with_issue_date,date_format,true,true,Contains both a vertical/side Issue Date and true DOB.
+synth_007.png,ENT_SYNTH_007,Kaveri,01/01/1985,999000000076,Female,single_word_name,name_edge_case,true,true,Single-token name (tests >=2 word name assumption).
+synth_008.png,ENT_SYNTH_008,KARTHIK TEST RECORD,28/02/1983,999000000082,Male,name_with_guardian_and_header,name_edge_case,true,true,Includes uppercase name and guardian S/O line nearby.
+synth_009.png,ENT_SYNTH_009,Neha TiltedPos,15/06/1997,999000000095,Female,tilted_pos_8deg,tilted,true,true,Rotated +8 degrees to test skew robustness.
+synth_010.png,ENT_SYNTH_010,Siddharth TiltedNeg,09/12/1986,999000000105,Male,tilted_neg_12deg,tilted,true,true,Rotated -12 degrees to test reverse skew robustness.
+synth_011.png,ENT_SYNTH_011,Divya TiltedDownscale,18/04/1994,999000000114,Female,tilted_and_downscaled,tilted,true,true,Rotated -6 degrees and downscaled.
+synth_012.png,ENT_SYNTH_012,Arjun GaussianNoise,30/07/1993,999000000122,Male,gaussian_noise,noisy,true,true,Additive Gaussian sensor noise.
+synth_013.png,ENT_SYNTH_013,Sneha SaltPepper,11/10/1989,999000000133,Female,salt_pepper_noise,noisy,true,true,Salt-and-pepper scanner speckle.
+synth_014.png,ENT_SYNTH_014,Nikhil UnevenLighting,25/01/1996,999000000146,Male,uneven_lighting_low_contrast,noisy,true,true,Diagonal shadow/illumination gradient and reduced contrast.
+synth_015.png,ENT_SYNTH_015,Pooja SevereBlur,04/06/1998,999000000151,Female,ocr_failure_severe_blur,ocr_failure,true,true,Severe blur intended to trigger OCR failure / low-confidence abstention.
+synth_016.png,ENT_SYNTH_016,Kiran OccludedID,16/03/1987,999000000167,Male,ocr_failure_occluded_digits,ocr_failure,true,true,Black smudge occludes middle 4 digits of synthetic ID.
+synth_017.png,ENT_SYNTH_017,Tanvi InvalidChecksum,13/02/1999,999000000170,Female,invalid_verhoeff_single_digit,invalid_identifier,false,true,12-digit ID with intentionally broken Verhoeff check digit.
+synth_018.png,ENT_SYNTH_018,Dev TransposedID,21/09/1982,999010000180,Male,invalid_verhoeff_transposition,invalid_identifier,false,true,12-digit ID with adjacent digit transposition failing Verhoeff.
+synth_019.png,ENT_SYNTH_019,Isha ShortID,08/08/2000,99900000019,Female,invalid_length_11_digits,invalid_identifier,false,true,11-digit invalid identifier.
+synth_020.png,ENT_SYNTH_020,Kabir MaskedID,29/12/1991,XXXXXXXX4321,Male,invalid_masked_identifier,invalid_identifier,false,true,Masked identifier placeholder (non-numeric prefix).
+synth_021.png,ENT_SYNTH_DUPLICATE_99,Riya DuplicateEntity,05/05/1993,999000000990,Female,duplicate_entity_clean,duplicate_entity,true,true,First image for duplicate entity_id leakage test.
+synth_022.png,ENT_SYNTH_DUPLICATE_99,Riya DuplicateEntity,05/05/1993,999000000990,Female,duplicate_entity_noisy_tilted,duplicate_entity,true,true,Second image sharing entity_id with synth_021.png for split-leakage checks.
