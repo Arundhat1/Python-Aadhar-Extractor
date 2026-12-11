@@ -1,0 +1,253 @@
+[
+  {
+    "doc_id": "synth_001",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "clean_male_baseline",
+    "image_path": "data/synthetic/images/synth_001.png",
+    "ocr_text": "SYNTHETIC TEST DOCUMENT - INVALID / NOT AREAL ID\nSYNTHETIC DEMO AUTHORITY (TEST ONLY)\nAarav Testuser\nC) DOB: 14/05/1992\nMale\ni\u00bb MOCK QR\nSYNTHETIC\n9990 0000 0011\nSAMPLE FIXTURE (synth_001.png) - INVALID IDENTIFIER FOR TESTING ONLY",
+    "ocr_confidence": 91.79,
+    "ground_truth": {
+      "person.name": "Aarav Testuser",
+      "person.date_of_birth": "14/05/1992",
+      "person.gender": "Male"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "synth_002",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "clean_female_baseline",
+    "image_path": "data/synthetic/images/synth_002.png",
+    "ocr_text": "SYNTHETIC TEST DOCUMENT - INVALID / NOT AREAL ID\nSYNTHETIC DEMO AUTHORITY (TEST ONLY)\nPriya Demofixture\nC) DOB: 22/11/1988\nFemale\ni\u00bb MOCK QR\nSYNTHETIC\n9990 0000 0024\nSAMPLE FIXTURE (synth_002.png) - INVALID IDENTIFIER FOR TESTING ONLY",
+    "ocr_confidence": 92.11,
+    "ground_truth": {
+      "person.name": "Priya Demofixture",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "synth_005",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "dob_year_only",
+    "image_path": "data/synthetic/images/synth_005.png",
+    "ocr_text": "SYNTHETIC TEST DOCUMENT - INVALID / NOT AREAL ID\nSYNTHETIC DEMO AUTHORITY (TEST ONLY)\nMeera Yearonly\nC) Year of Birth: 1979\nFemale\ni\u00bb MOCK QR\nSYNTHETIC\n9990 0000 0053\nSAMPLE FIXTURE (synth_005.png) - INVALID IDENTIFIER FOR TESTING ONLY",
+    "ocr_confidence": 92.21,
+    "ground_truth": {
+      "person.name": "Meera Yearonly",
+      "person.date_of_birth": "1979",
+      "person.gender": "Female"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "synth_006",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "dob_with_issue_date",
+    "image_path": "data/synthetic/images/synth_006.png",
+    "ocr_text": "SYNTHETIC TEST DOCUMENT - INVALID / NOT AREAL ID\nSYNTHETIC DEMO AUTHORITY (TEST ONLY)\nRohan IssueDateTrap Issue Date: 12/01/2018\nC) DOB: 19/08/1990\nMale\nif\u00bb MOCK QR\nSYNTHETIC\n9990 0000 0069\nSAMPLE FIXTURE (synth_006.png) - INVALID IDENTIFIER FOR TESTING ONLY",
+    "ocr_confidence": 92.23,
+    "ground_truth": {
+      "person.name": "Rohan IssueDateTrap",
+      "person.date_of_birth": "19/08/1990",
+      "person.gender": "Male"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "synth_008",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "name_with_guardian_and_header",
+    "image_path": "data/synthetic/images/synth_008.png",
+    "ocr_text": "SYNTHETIC TEST DOCUMENT - INVALID / NOT AREAL ID\nSYNTHETIC DEMO AUTHORITY (TEST ONLY)\nKARTHIK TEST RECORD\nC) S/O: SURESH TEST RECORD\nDOB: 28/02/1983\ni\u00bb Male MOCK QR\nSYNTHETIC\n9990 0000 0082\nSAMPLE FIXTURE (synth_008.png) - INVALID IDENTIFIER FOR TESTING ONLY",
+    "ocr_confidence": 92.68,
+    "ground_truth": {
+      "person.name": "KARTHIK TEST RECORD",
+      "person.date_of_birth": "28/02/1983",
+      "person.gender": "Male"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "synth_015",
+    "doc_type": "synthetic_aadhaar",
+    "scenario": "ocr_failure_severe_blur",
+    "image_path": "data/synthetic/images/synth_015.png",
+    "ocr_text": "",
+    "ocr_confidence": 0.0,
+    "ground_truth": {},
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "pan_001",
+    "doc_type": "synthetic_pan",
+    "scenario": "synthetic_pan",
+    "image_path": "data/synthetic/multidoc/images/pan_001.png",
+    "ocr_text": "SYNTHETIC TEST PAN DOCUMENT - INVALID / NOT A REAL ID\nSYNTHETIC TAX DEPARTMENT (TEST FIXTURE)\nPermanent Account Number Card\nName: Rohan Demoplayer\nFather's Name: Suresh Demoplayer\nDate of Birth: 18/07/1991\nPAN: ABCDE1234F\nSYNTHETIC FIXTURE (pan_001) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 92.91,
+    "ground_truth": {
+      "person.name": "Rohan Demoplayer",
+      "person.date_of_birth": "18/07/1991"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "pan_002",
+    "doc_type": "synthetic_pan",
+    "scenario": "tilt_pos_6",
+    "image_path": "data/synthetic/multidoc/images/pan_002.png",
+    "ocr_text": "SYNTHETIC TEST PAN DOCUMENT - INVALID / NOT A REAL ID\nSYNTHETIC TAX DEPARTMENT (TEST FIXTURE)\nPermanent Account Number\nName: Meera Fixturetest\nFather's Name: Rajesh Fixturetest\nDOB: 04-11-1986\nGender: Female\nPAN: ZYXWV9876K\nSYNTHETIC FIXTURE (pan_002) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 91.59,
+    "ground_truth": {
+      "person.name": "Meera Fixturetest",
+      "person.date_of_birth": "04-11-1986",
+      "person.gender": "Female"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "pan_003",
+    "doc_type": "synthetic_pan",
+    "scenario": "gaussian_noise",
+    "image_path": "data/synthetic/multidoc/images/pan_003.png",
+    "ocr_text": "SYNTHETIC TEST PAN DOCUMENT - INVALID / NOT A REAL ID\nSYNTHETIC TAX DEPARTMENT (TEST FIXTURE)\nName: Kunal Noisyscan\nDate of Birth: 29/03/1994\nIssue Date: 15/02/2020\nPAN: PQRSX5678M\nSYNTHETIC FIXTURE (pan_003)- NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 91.72,
+    "ground_truth": {
+      "person.name": "Kunal Noisyscan",
+      "person.date_of_birth": "29/03/1994"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "resume_001",
+    "doc_type": "synthetic_resume",
+    "scenario": "synthetic_resume",
+    "image_path": "data/synthetic/multidoc/images/resume_001.png",
+    "ocr_text": "SYNTHETIC TEST RESUME - FICTIONAL TEST DATA ONLY\nAditi Sampleperson\nAddress: 42 MG Road, Pune, Maharashtra 411001\nPhone: +91 9876543210\nEmail: aditisample@example.org\nDOB: 12/09/1995 | Gender: Female\nEXPERIENCE\nDesignation: Senior Backend Engineer\nCompany: Nimbus Cloud Solutions Pvt Ltd\nTotal Experience: 5 years\nEDUCATION\nQualification: B.Tech\nDepartment: Computer Science\nInstitution: Pune Institute of Demo Technology\nSYNTHETIC FIXTURE (resume_001)- NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 92.81,
+    "ground_truth": {
+      "person.name": "Aditi Sampleperson",
+      "person.address": "42 MG Road, Pune, Maharashtra 411001",
+      "person.phone": "+91 9876543210",
+      "person.email": "aditi.sample@example.org",
+      "person.date_of_birth": "12/09/1995",
+      "person.gender": "Female",
+      "employment.designation": "Senior Backend Engineer",
+      "employment.company": "Nimbus Cloud Solutions Pvt Ltd",
+      "employment.experience": "5 years",
+      "education.qualification": "B.Tech",
+      "education.department": "Computer Science",
+      "education.institution": "Pune Institute of Demo Technology"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "resume_002",
+    "doc_type": "synthetic_resume",
+    "scenario": "synthetic_resume",
+    "image_path": "data/synthetic/multidoc/images/resume_002.png",
+    "ocr_text": "SYNTHETIC TEST RESUME - FICTIONAL TEST DATA ONLY\nSiddharth Placeholder\n19 Sector 14, Nagpur, Maharashtra 440010\nMobile: 9123456789\nEmail: siddharth.demo@testmail.invalid\nWORK EXPERIENCE\nData Analyst at Horizon Analytics India\nExperience: 3.5 years\nACADEMIC BACKGROUND\nMaster of Science in Data Science\nDepartment: Information Technology\nNagpur Demo University\nSYNTHETIC FIXTURE (resume_002) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 94.1,
+    "ground_truth": {
+      "person.name": "Siddharth Placeholder",
+      "person.address": "19 Sector 14, Nagpur, Maharashtra 440010",
+      "person.phone": "9123456789",
+      "person.email": "siddharth.demo@testmail.invalid",
+      "employment.designation": "Data Analyst",
+      "employment.company": "Horizon Analytics India",
+      "employment.experience": "3.5 years",
+      "education.qualification": "Master of Science",
+      "education.department": "Information Technology",
+      "education.institution": "Nagpur Demo University"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "resume_003",
+    "doc_type": "synthetic_resume",
+    "scenario": "synthetic_resume",
+    "image_path": "data/synthetic/multidoc/images/resume_003.png",
+    "ocr_text": "SYNTHETIC TEST RESUME - FICTIONAL TEST DATA ONLY\nNandini Fresher\nAddress: 88 Park Lane, Bengaluru 560001\nPhone: +91 9988776655\nEmail: nandini.fresher@example.net\nGender: Female\nEDUCATION\nQualification: Bachelor of Engineering\nDepartment: Electronics and Telecommunication\nInstitution: Karnataka Mock Engineering College\nCAREER OBJECTIVE\nSeeking an entry-level embedded systems role.\nSYNTHETIC FIXTURE (resume_003) - NO REAL PII / INVALID DOCUMENT",
+    "ocr_confidence": 93.46,
+    "ground_truth": {
+      "person.name": "Nandini Fresher",
+      "person.address": "88 Park Lane, Bengaluru 560001",
+      "person.phone": "+91 9988776655",
+      "person.email": "nandini.fresher@example.net",
+      "person.gender": "Female",
+      "education.qualification": "Bachelor of Engineering",
+      "education.department": "Electronics and Telecommunication",
+      "education.institution": "Karnataka Mock Engineering College"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "resume_004",
+    "doc_type": "synthetic_resume",
+    "scenario": "tilt_neg_5_noise",
+    "image_path": "data/synthetic/multidoc/images/resume_004.png",
+    "ocr_text": "SYNTHETIC TEST RESUME - FICTIONAL TEST DATA ONLY\nVikramaditya ScanNoise\nAddress: 10 Residency Road, Mumbai 400001\nPhone: +91 9012345678\nEmail: vikram.scan@example.org\nRole: DevOps Engineer\nEmployer: Sahyadri Systems Limited\nExperience: 2 years\nDegree: B.E.\nDepartment: Mechanical Engineering\nCollege: Mumbai Synthetic Institute\nSYNTHETIC FIXTURE (resume_004) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 93.5,
+    "ground_truth": {
+      "person.name": "Vikramaditya ScanNoise",
+      "person.address": "10 Residency Road, Mumbai 400001",
+      "person.phone": "+91 9012345678",
+      "person.email": "vikram.scan@example.org",
+      "employment.designation": "DevOps Engineer",
+      "employment.company": "Sahyadri Systems Limited",
+      "employment.experience": "2 years",
+      "education.qualification": "B.E.",
+      "education.department": "Mechanical Engineering",
+      "education.institution": "Mumbai Synthetic Institute"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "cert_001",
+    "doc_type": "synthetic_certificate",
+    "scenario": "synthetic_certificate",
+    "image_path": "data/synthetic/multidoc/images/cert_001.png",
+    "ocr_text": "SYNTHETIC TEST CERTIFICATE - INVALID / NOT A REAL CREDENTIAL\nNATIONAL SYNTHETIC UNIVERSITY\nPROVISIONAL DEGREE CERTIFICATE\nThis is to certify that\nPriyanka Testgraduate\nhas completed the degree of Bachelor of Technology\nDepartment: Computer Science and Engineering\nInstitution: National Synthetic University\nDate of Birth: 21/04/2001\nIssued on: 15/06/2023\nSYNTHETIC FIXTURE (cert_001) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 94.53,
+    "ground_truth": {
+      "person.name": "Priyanka Testgraduate",
+      "education.qualification": "Bachelor of Technology",
+      "education.department": "Computer Science and Engineering",
+      "education.institution": "National Synthetic University",
+      "person.date_of_birth": "21/04/2001"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "cert_002",
+    "doc_type": "synthetic_certificate",
+    "scenario": "synthetic_certificate",
+    "image_path": "data/synthetic/multidoc/images/cert_002.png",
+    "ocr_text": "SYNTHETIC TEST CERTIFICATE - INVALID / NOT A REAL CREDENTIAL\nMAHARASHTRA DEMO TECHNICAL BOARD\nDIPLOMA MARKSHEET\nStudent Name: Omkar Samplecandidate\nQualification: Diploma in Civil Engineering\nDepartment: Civil Engineering\nInstitution: Government Mock Polytechnic Pune\nGender: Male\nSYNTHETIC FIXTURE (cert_002) - NO REAL Pll / INVALID DOCUMENT",
+    "ocr_confidence": 93.79,
+    "ground_truth": {
+      "person.name": "Omkar Samplecandidate",
+      "education.qualification": "Diploma in Civil Engineering",
+      "education.department": "Civil Engineering",
+      "education.institution": "Government Mock Polytechnic Pune",
+      "person.gender": "Male"
+    },
+    "is_synthetic": true
+  },
+  {
+    "doc_id": "cert_003",
+    "doc_type": "synthetic_certificate",
+    "scenario": "gaussian_noise",
+    "image_path": "data/synthetic/multidoc/images/cert_003.png",
+    "ocr_text": "SYNTHETIC TEST CERTIFICATE - INVALID / NOT A REAL CREDENTIAL\nDECCAN TEST INSTITUTE OF SCIENCE\nPOSTGRADUATE TRANSCRIPT\nCandidate: Snehal Noisycert\nQualification: Master of Computer Applications\nDepartment: Computer Applications\nInstitution: Deccan Test Institute of Science\nSYNTHETIC FIXTURE (cert_003)- NO REAL Pil / INVALID DOCUMENT",
+    "ocr_confidence": 93.36,
+    "ground_truth": {
+      "person.name": "Snehal Noisycert",
+      "education.qualification": "Master of Computer Applications",
+      "education.department": "Computer Applications",
+      "education.institution": "Deccan Test Institute of Science"
+    },
+    "is_synthetic": true
+  }
+]

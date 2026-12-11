@@ -1,0 +1,5 @@
+# Isolated experimental OCR + Semantic NER dependencies (not required for baseline FastAPI service)
+rapidocr>=3.0.0
+onnxruntime>=1.18.0
+gliner>=0.2.0
+sentencepiece>=0.2.0

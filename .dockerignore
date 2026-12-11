@@ -1,0 +1,29 @@
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+
+# Never bake local/private data or legacy artifacts into container images
+aadhar/
+Aadhar autofulfill.csv
+output/
+data/private/
+data/private_eval/
+data/raw/
+frozen_east_text_detection.pb
+Untitled-1.py
+aadhar project backup.txt
+basic.py
+bubblesort.bash
+check.py
+compare.py
+final_rois.json
+main.py
+report.md
+requirments.txt
+roi_debug.py

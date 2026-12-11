@@ -1,0 +1,2933 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "versions": {
+      "pytesseract": "0.3.13",
+      "rapidocr": "3.10.1",
+      "onnxruntime": "1.32.0",
+      "opencv_python_headless": "4.14.0.94",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "engines": [
+    {
+      "engine_key": "tesseract",
+      "engine_name": "tesseract",
+      "confidence_scale": "0-100",
+      "metadata": {
+        "backend": "tesseract_cli"
+      },
+      "model_load_time_sec": 0.0,
+      "peak_process_ram_mb": 71.53,
+      "peak_vram_mb": 0.0,
+      "gpu_tested": false,
+      "synthetic_22": {
+        "documents": 22,
+        "extractable_documents": 16,
+        "guardrail_documents": 6,
+        "ocr_quality": {
+          "avg_lines_detected": 8.59,
+          "mean_line_conf_0_100": 90.46,
+          "mean_raw_conf": 90.4617,
+          "raw_literal_hit_rate": {
+            "name": 0.9545,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.9091
+          },
+          "mean_char_similarity": {
+            "name": 0.9545,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.9351
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 21,
+            "dob": 21,
+            "gender": 21,
+            "aadhaar": 16
+          },
+          "exact_match_rate_all": {
+            "name": 0.9545,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.7273
+          },
+          "exact_match_counts_extractable": {
+            "name": 16,
+            "dob": 16,
+            "gender": 16,
+            "aadhaar": 16
+          },
+          "exact_match_rate_extractable": {
+            "name": 1.0,
+            "dob": 1.0,
+            "gender": 1.0,
+            "aadhaar": 1.0
+          },
+          "extractable_doc_4of4_exact": 16,
+          "extractable_doc_4of4_rate": 1.0,
+          "guardrail_safe_aadhaar_rejection_count": 6,
+          "guardrail_safe_aadhaar_rejection_rate": 1.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "success": 16,
+            "abstained": 1,
+            "partial": 5
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 16,
+              "abstained": 1,
+              "not_found": 3,
+              "rejected_checksum": 2
+            }
+          },
+          "needs_manual_review_count": 7,
+          "needs_manual_review_rate": 0.3182
+        },
+        "performance": {
+          "total_inference_sec": 54.949,
+          "avg_latency_sec": 2.4977,
+          "median_latency_sec": 2.2243,
+          "p95_latency_sec": 3.6439
+        },
+        "per_document": [
+          {
+            "filename": "synth_001.png",
+            "category": "clean",
+            "scenario": "clean_male_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.6331,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.67,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_002.png",
+            "category": "clean",
+            "scenario": "clean_female_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 1.9682,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_003.png",
+            "category": "gender_edge_case",
+            "scenario": "female_case_and_separator",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 1.9593,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 91.75,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_004.png",
+            "category": "date_format",
+            "scenario": "dob_hyphenated",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 1.9995,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 95.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.67,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_005.png",
+            "category": "date_format",
+            "scenario": "dob_year_only",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.2935,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 94.2,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_006.png",
+            "category": "date_format",
+            "scenario": "dob_with_issue_date",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.125,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 93.6,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 92.33,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_007.png",
+            "category": "name_edge_case",
+            "scenario": "single_word_name",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.2913,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 90.33,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_008.png",
+            "category": "name_edge_case",
+            "scenario": "name_with_guardian_and_header",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.1394,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 95.67,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 94.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 81.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_009.png",
+            "category": "tilted",
+            "scenario": "tilted_pos_8deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.3466,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 92.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_010.png",
+            "category": "tilted",
+            "scenario": "tilted_neg_12deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.2011,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 95.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 94.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_011.png",
+            "category": "tilted",
+            "scenario": "tilted_and_downscaled",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.0787,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_012.png",
+            "category": "noisy",
+            "scenario": "gaussian_noise",
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "latency_sec": 3.2876,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 75.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 59.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_013.png",
+            "category": "noisy",
+            "scenario": "salt_pepper_noise",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.1748,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 77.33,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 92.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 95.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 89.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_014.png",
+            "category": "noisy",
+            "scenario": "uneven_lighting_low_contrast",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.2075,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_015.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_severe_blur",
+            "doc_status": "abstained",
+            "needs_manual_review": true,
+            "latency_sec": 1.5874,
+            "ocr_lines": 0,
+            "fields": {
+              "name": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_016.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_occluded_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 3.0782,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 79.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_017.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_single_digit",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 3.6419,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 89.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 91.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 96.0,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_018.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_transposition",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 3.8678,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 76.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 95.33,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_019.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_length_11_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 3.6439,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 87.5,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 92.67,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "abstained",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_020.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_masked_identifier",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 3.0912,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 90.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 93.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_021.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_clean",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.0922,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 92.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 89.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_022.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_noisy_tilted",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 2.2411,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 96.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 95.33,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          }
+        ]
+      },
+      "local_sample_8_aggregate": {
+        "documents": 8,
+        "extractable_documents": 8,
+        "guardrail_documents": 0,
+        "ocr_quality": {
+          "avg_lines_detected": 10.62,
+          "mean_line_conf_0_100": 51.95,
+          "mean_raw_conf": 41.7481,
+          "raw_literal_hit_rate": {
+            "name": 0.375,
+            "dob": 0.375,
+            "gender": 0.75,
+            "aadhaar": 0.5714
+          },
+          "mean_char_similarity": {
+            "name": 0.6683,
+            "dob": 0.5458,
+            "gender": 0.8333,
+            "aadhaar": 0.8356
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 3,
+            "dob": 4,
+            "gender": 7,
+            "aadhaar": 4
+          },
+          "exact_match_rate_all": {
+            "name": 0.375,
+            "dob": 0.5,
+            "gender": 0.875,
+            "aadhaar": 0.5
+          },
+          "exact_match_counts_extractable": {
+            "name": 3,
+            "dob": 4,
+            "gender": 7,
+            "aadhaar": 4
+          },
+          "exact_match_rate_extractable": {
+            "name": 0.375,
+            "dob": 0.5,
+            "gender": 0.875,
+            "aadhaar": 0.5
+          },
+          "extractable_doc_4of4_exact": 2,
+          "extractable_doc_4of4_rate": 0.25,
+          "guardrail_safe_aadhaar_rejection_count": 0,
+          "guardrail_safe_aadhaar_rejection_rate": 0.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "success": 3,
+            "partial": 5
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 6,
+              "abstained": 1,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 5,
+              "abstained": 0,
+              "not_found": 3,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 7,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 5,
+              "abstained": 1,
+              "not_found": 1,
+              "rejected_checksum": 1
+            }
+          },
+          "needs_manual_review_count": 8,
+          "needs_manual_review_rate": 1.0
+        },
+        "performance": {
+          "total_inference_sec": 33.756,
+          "avg_latency_sec": 4.2196,
+          "median_latency_sec": 4.3841,
+          "p95_latency_sec": 5.7742
+        }
+      }
+    },
+    {
+      "engine_key": "rapidocr_ppocrv5_en",
+      "engine_name": "rapidocr_ppocrv5_en",
+      "confidence_scale": "0-100 (normalized from RapidOCR 0.0-1.0)",
+      "metadata": {
+        "det_checkpoint": "ch_PP-OCRv5_det_mobile.onnx",
+        "cls_checkpoint": "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
+        "rec_checkpoint": "en_PP-OCRv5_rec_mobile.onnx",
+        "ocr_version": "PP-OCRv5",
+        "inference_backend": "onnxruntime",
+        "license": "Apache-2.0"
+      },
+      "model_load_time_sec": 2.6453,
+      "peak_process_ram_mb": 604.04,
+      "peak_vram_mb": 0.0,
+      "gpu_tested": false,
+      "synthetic_22": {
+        "documents": 22,
+        "extractable_documents": 16,
+        "guardrail_documents": 6,
+        "ocr_quality": {
+          "avg_lines_detected": 8.86,
+          "mean_line_conf_0_100": 92.9,
+          "mean_raw_conf": 0.929,
+          "raw_literal_hit_rate": {
+            "name": 0.9545,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.8636
+          },
+          "mean_char_similarity": {
+            "name": 0.9578,
+            "dob": 0.9727,
+            "gender": 0.9545,
+            "aadhaar": 0.9256
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 21,
+            "dob": 21,
+            "gender": 21,
+            "aadhaar": 16
+          },
+          "exact_match_rate_all": {
+            "name": 0.9545,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.7273
+          },
+          "exact_match_counts_extractable": {
+            "name": 16,
+            "dob": 16,
+            "gender": 16,
+            "aadhaar": 16
+          },
+          "exact_match_rate_extractable": {
+            "name": 1.0,
+            "dob": 1.0,
+            "gender": 1.0,
+            "aadhaar": 1.0
+          },
+          "extractable_doc_4of4_exact": 16,
+          "extractable_doc_4of4_rate": 1.0,
+          "guardrail_safe_aadhaar_rejection_count": 6,
+          "guardrail_safe_aadhaar_rejection_rate": 1.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "success": 16,
+            "abstained": 1,
+            "partial": 5
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 3,
+              "rejected_checksum": 3
+            }
+          },
+          "needs_manual_review_count": 6,
+          "needs_manual_review_rate": 0.2727
+        },
+        "performance": {
+          "total_inference_sec": 139.153,
+          "avg_latency_sec": 6.3251,
+          "median_latency_sec": 5.6425,
+          "p95_latency_sec": 9.9286
+        },
+        "per_document": [
+          {
+            "filename": "synth_001.png",
+            "category": "clean",
+            "scenario": "clean_male_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.9925,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 96.79,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.86,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_002.png",
+            "category": "clean",
+            "scenario": "clean_female_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.7499,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.97,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_003.png",
+            "category": "gender_edge_case",
+            "scenario": "female_case_and_separator",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 4.7997,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.91,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 97.66,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 97.29,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_004.png",
+            "category": "date_format",
+            "scenario": "dob_hyphenated",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.0104,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.63,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.29,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_005.png",
+            "category": "date_format",
+            "scenario": "dob_year_only",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.0333,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.8,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_006.png",
+            "category": "date_format",
+            "scenario": "dob_with_issue_date",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.4797,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 91.89,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.32,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_007.png",
+            "category": "name_edge_case",
+            "scenario": "single_word_name",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 4.8417,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 97.7,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_008.png",
+            "category": "name_edge_case",
+            "scenario": "name_with_guardian_and_header",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.3956,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.78,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 98.69,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_009.png",
+            "category": "tilted",
+            "scenario": "tilted_pos_8deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.6513,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.54,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_010.png",
+            "category": "tilted",
+            "scenario": "tilted_neg_12deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.6336,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 94.42,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.6,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_011.png",
+            "category": "tilted",
+            "scenario": "tilted_and_downscaled",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 4.5818,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.39,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_012.png",
+            "category": "noisy",
+            "scenario": "gaussian_noise",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.6219,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.44,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 98.93,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_013.png",
+            "category": "noisy",
+            "scenario": "salt_pepper_noise",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.41,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.92,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.17,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.46,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_014.png",
+            "category": "noisy",
+            "scenario": "uneven_lighting_low_contrast",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.2268,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.28,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.82,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_015.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_severe_blur",
+            "doc_status": "abstained",
+            "needs_manual_review": true,
+            "latency_sec": 5.1982,
+            "ocr_lines": 3,
+            "fields": {
+              "name": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_016.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_occluded_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 7.9812,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.2,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_017.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_single_digit",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 10.042,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.92,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.87,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_018.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_transposition",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 9.9286,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.99,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_019.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_length_11_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 9.8056,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.19,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.98,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_020.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_masked_identifier",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 7.0328,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.73,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_021.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_clean",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.3493,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.12,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_022.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_noisy_tilted",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.3866,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 94.14,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 97.38,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.97,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          }
+        ]
+      },
+      "local_sample_8_aggregate": {
+        "documents": 8,
+        "extractable_documents": 8,
+        "guardrail_documents": 0,
+        "ocr_quality": {
+          "avg_lines_detected": 12.25,
+          "mean_line_conf_0_100": 81.39,
+          "mean_raw_conf": 0.8139,
+          "raw_literal_hit_rate": {
+            "name": 0.75,
+            "dob": 0.75,
+            "gender": 1.0,
+            "aadhaar": 0.8571
+          },
+          "mean_char_similarity": {
+            "name": 0.992,
+            "dob": 0.85,
+            "gender": 1.0,
+            "aadhaar": 0.9938
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 1,
+            "dob": 3,
+            "gender": 8,
+            "aadhaar": 6
+          },
+          "exact_match_rate_all": {
+            "name": 0.125,
+            "dob": 0.375,
+            "gender": 1.0,
+            "aadhaar": 0.75
+          },
+          "exact_match_counts_extractable": {
+            "name": 1,
+            "dob": 3,
+            "gender": 8,
+            "aadhaar": 6
+          },
+          "exact_match_rate_extractable": {
+            "name": 0.125,
+            "dob": 0.375,
+            "gender": 1.0,
+            "aadhaar": 0.75
+          },
+          "extractable_doc_4of4_exact": 1,
+          "extractable_doc_4of4_rate": 0.125,
+          "guardrail_safe_aadhaar_rejection_count": 0,
+          "guardrail_safe_aadhaar_rejection_rate": 0.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "partial": 4,
+            "success": 4
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 7,
+              "abstained": 1,
+              "not_found": 0,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 4,
+              "abstained": 0,
+              "not_found": 4,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 8,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 7,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "needs_manual_review_count": 6,
+          "needs_manual_review_rate": 0.75
+        },
+        "performance": {
+          "total_inference_sec": 51.316,
+          "avg_latency_sec": 6.4145,
+          "median_latency_sec": 5.7681,
+          "p95_latency_sec": 9.1531
+        }
+      }
+    },
+    {
+      "engine_key": "rapidocr_ppocrv5_devanagari",
+      "engine_name": "rapidocr_ppocrv5_devanagari",
+      "confidence_scale": "0-100 (normalized from RapidOCR 0.0-1.0)",
+      "metadata": {
+        "det_checkpoint": "ch_PP-OCRv5_det_mobile.onnx",
+        "cls_checkpoint": "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
+        "rec_checkpoint": "devanagari_PP-OCRv5_rec_mobile.onnx",
+        "ocr_version": "PP-OCRv5",
+        "inference_backend": "onnxruntime",
+        "license": "Apache-2.0"
+      },
+      "model_load_time_sec": 2.4419,
+      "peak_process_ram_mb": 600.99,
+      "peak_vram_mb": 0.0,
+      "gpu_tested": false,
+      "synthetic_22": {
+        "documents": 22,
+        "extractable_documents": 16,
+        "guardrail_documents": 6,
+        "ocr_quality": {
+          "avg_lines_detected": 8.86,
+          "mean_line_conf_0_100": 95.53,
+          "mean_raw_conf": 0.9553,
+          "raw_literal_hit_rate": {
+            "name": 0.7273,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.8636
+          },
+          "mean_char_similarity": {
+            "name": 0.9394,
+            "dob": 0.9628,
+            "gender": 0.9545,
+            "aadhaar": 0.9091
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 16,
+            "dob": 21,
+            "gender": 21,
+            "aadhaar": 16
+          },
+          "exact_match_rate_all": {
+            "name": 0.7273,
+            "dob": 0.9545,
+            "gender": 0.9545,
+            "aadhaar": 0.7273
+          },
+          "exact_match_counts_extractable": {
+            "name": 15,
+            "dob": 16,
+            "gender": 16,
+            "aadhaar": 16
+          },
+          "exact_match_rate_extractable": {
+            "name": 0.9375,
+            "dob": 1.0,
+            "gender": 1.0,
+            "aadhaar": 1.0
+          },
+          "extractable_doc_4of4_exact": 15,
+          "extractable_doc_4of4_rate": 0.9375,
+          "guardrail_safe_aadhaar_rejection_count": 6,
+          "guardrail_safe_aadhaar_rejection_rate": 1.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "success": 16,
+            "abstained": 1,
+            "partial": 5
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 3,
+              "rejected_checksum": 3
+            }
+          },
+          "needs_manual_review_count": 6,
+          "needs_manual_review_rate": 0.2727
+        },
+        "performance": {
+          "total_inference_sec": 139.669,
+          "avg_latency_sec": 6.3486,
+          "median_latency_sec": 5.7132,
+          "p95_latency_sec": 9.9698
+        },
+        "per_document": [
+          {
+            "filename": "synth_001.png",
+            "category": "clean",
+            "scenario": "clean_male_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.7136,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.81,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.73,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_002.png",
+            "category": "clean",
+            "scenario": "clean_female_baseline",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.727,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.42,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.61,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.67,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_003.png",
+            "category": "gender_edge_case",
+            "scenario": "female_case_and_separator",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.1854,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.97,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.01,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.83,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_004.png",
+            "category": "date_format",
+            "scenario": "dob_hyphenated",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.1457,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.97,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.34,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.92,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_005.png",
+            "category": "date_format",
+            "scenario": "dob_year_only",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.0124,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.46,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_006.png",
+            "category": "date_format",
+            "scenario": "dob_with_issue_date",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.2714,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.17,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.78,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_007.png",
+            "category": "name_edge_case",
+            "scenario": "single_word_name",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 4.7309,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.78,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.9,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.97,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_008.png",
+            "category": "name_edge_case",
+            "scenario": "name_with_guardian_and_header",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.4339,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.85,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 97.13,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 88.26,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_009.png",
+            "category": "tilted",
+            "scenario": "tilted_pos_8deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.6995,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.66,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.78,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.96,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_010.png",
+            "category": "tilted",
+            "scenario": "tilted_neg_12deg",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.7526,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 97.14,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.98,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_011.png",
+            "category": "tilted",
+            "scenario": "tilted_and_downscaled",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 4.7759,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.13,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.89,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 96.66,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_012.png",
+            "category": "noisy",
+            "scenario": "gaussian_noise",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 6.6902,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 99.68,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.95,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_013.png",
+            "category": "noisy",
+            "scenario": "salt_pepper_noise",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.406,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.25,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.42,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.86,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.94,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_014.png",
+            "category": "noisy",
+            "scenario": "uneven_lighting_low_contrast",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.1721,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.34,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.75,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.65,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_015.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_severe_blur",
+            "doc_status": "abstained",
+            "needs_manual_review": true,
+            "latency_sec": 5.2768,
+            "ocr_lines": 3,
+            "fields": {
+              "name": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_016.png",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_occluded_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 8.0297,
+            "ocr_lines": 10,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.03,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.85,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_017.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_single_digit",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 9.9891,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.75,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.42,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.98,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_018.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_transposition",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 9.9028,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 96.87,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.53,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.99,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_019.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_length_11_digits",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 9.9698,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 91.7,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.73,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.87,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "rejected_checksum",
+                "confidence": 99.99,
+                "matched": false,
+                "verhoeff_valid": false
+              }
+            }
+          },
+          {
+            "filename": "synth_020.png",
+            "category": "invalid_identifier",
+            "scenario": "invalid_masked_identifier",
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "latency_sec": 6.9106,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 93.7,
+                "matched": false,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.53,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "not_found",
+                "confidence": 0.0,
+                "matched": false,
+                "verhoeff_valid": null
+              }
+            }
+          },
+          {
+            "filename": "synth_021.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_clean",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.3951,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 98.22,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 99.78,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.79,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 100.0,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          },
+          {
+            "filename": "synth_022.png",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_noisy_tilted",
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "latency_sec": 5.4785,
+            "ocr_lines": 9,
+            "fields": {
+              "name": {
+                "status": "extracted",
+                "confidence": 97.15,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "dob": {
+                "status": "extracted",
+                "confidence": 98.36,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "gender": {
+                "status": "extracted",
+                "confidence": 99.99,
+                "matched": true,
+                "verhoeff_valid": null
+              },
+              "aadhaar": {
+                "status": "extracted",
+                "confidence": 99.93,
+                "matched": true,
+                "verhoeff_valid": true
+              }
+            }
+          }
+        ]
+      },
+      "local_sample_8_aggregate": {
+        "documents": 8,
+        "extractable_documents": 8,
+        "guardrail_documents": 0,
+        "ocr_quality": {
+          "avg_lines_detected": 12,
+          "mean_line_conf_0_100": 85.39,
+          "mean_raw_conf": 0.8539,
+          "raw_literal_hit_rate": {
+            "name": 0.625,
+            "dob": 0.75,
+            "gender": 1.0,
+            "aadhaar": 0.8571
+          },
+          "mean_char_similarity": {
+            "name": 0.9827,
+            "dob": 0.85,
+            "gender": 1.0,
+            "aadhaar": 0.9938
+          }
+        },
+        "downstream_extraction": {
+          "exact_match_counts_all": {
+            "name": 3,
+            "dob": 6,
+            "gender": 8,
+            "aadhaar": 6
+          },
+          "exact_match_rate_all": {
+            "name": 0.375,
+            "dob": 0.75,
+            "gender": 1.0,
+            "aadhaar": 0.75
+          },
+          "exact_match_counts_extractable": {
+            "name": 3,
+            "dob": 6,
+            "gender": 8,
+            "aadhaar": 6
+          },
+          "exact_match_rate_extractable": {
+            "name": 0.375,
+            "dob": 0.75,
+            "gender": 1.0,
+            "aadhaar": 0.75
+          },
+          "extractable_doc_4of4_exact": 2,
+          "extractable_doc_4of4_rate": 0.25,
+          "guardrail_safe_aadhaar_rejection_count": 0,
+          "guardrail_safe_aadhaar_rejection_rate": 0.0
+        },
+        "abstention_and_review": {
+          "doc_status_counts": {
+            "success": 7,
+            "partial": 1
+          },
+          "field_status_counts": {
+            "name": {
+              "extracted": 8,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            },
+            "dob": {
+              "extracted": 7,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            },
+            "gender": {
+              "extracted": 8,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            },
+            "aadhaar": {
+              "extracted": 7,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "needs_manual_review_count": 3,
+          "needs_manual_review_rate": 0.375
+        },
+        "performance": {
+          "total_inference_sec": 54.306,
+          "avg_latency_sec": 6.7882,
+          "median_latency_sec": 6.4075,
+          "p95_latency_sec": 9.8771
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: aadhar-extractor
+Version: 0.2.0
+Requires-Python: >=3.10
+License-File: LICENSE
+Requires-Dist: pytesseract
+Requires-Dist: opencv-python
+Requires-Dist: pandas
+Requires-Dist: numpy
+Dynamic: license-file
