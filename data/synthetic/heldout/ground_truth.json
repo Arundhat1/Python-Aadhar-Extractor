@@ -1,0 +1,56 @@
+[
+  {
+    "doc_id": "heldout_two_col_resume",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout/images/heldout_two_col_resume.png",
+    "layout_challenge": "Two-column resume with left sidebar (contact, skills, education) and vertically overlapping right column (experience, projects), multiple dates, and two organization names.",
+    "expected_fields": {
+      "person.name": "Kavya Heldout",
+      "person.phone": "+91 9811223344",
+      "person.email": "kavya.heldout@example.org",
+      "person.address": "12 Lotus Enclave, Jaipur 302001",
+      "education.qualification": "M.Tech",
+      "education.department": "Computer Science",
+      "education.institution": "Jaipur Synthetic Institute",
+      "employment.designation": "Lead ML Engineer",
+      "employment.company": "Aravalli Data Labs Pvt Ltd",
+      "employment.experience": "4 years"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  },
+  {
+    "doc_id": "heldout_table_resume",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout/images/heldout_table_resume.png",
+    "layout_challenge": "Table-based resume with period/year column separated horizontally from experience/education description column, multiple employers and schools, and decoy non-DOB dates (Document Updated 10/11/2025, Workshop 12/04/2024).",
+    "expected_fields": {
+      "person.name": "Arjun Tabletest",
+      "person.address": "77 Riverfront Road, Ahmedabad 380009",
+      "person.phone": "9765432109",
+      "person.email": "arjun.table@example.net",
+      "employment.designation": "Backend Engineer",
+      "employment.company": "Sabarmati Tech Solutions",
+      "employment.experience": "3 years",
+      "education.qualification": "Bachelor of Engineering",
+      "education.department": "Information Technology",
+      "education.institution": "Gujarat Demo Engineering College"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  },
+  {
+    "doc_id": "heldout_stacked_pan",
+    "expected_document_type": "pan",
+    "image_path": "data/synthetic/heldout/images/heldout_stacked_pan.png",
+    "layout_challenge": "Stacked-label PAN card with a two-line header ('Permanent Account Number\\nCard'), separate label-above-value lines, spaced PAN ('KLMNP 4321 Q'), and decoy ID/date text.",
+    "expected_fields": {
+      "identity.pan_number": "KLMNP4321Q",
+      "person.name": "DIVYA HELDOUTUSER",
+      "person.fathers_name": "MAHESH HELDOUTUSER",
+      "person.date_of_birth": "09/03/1993"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  }
+]

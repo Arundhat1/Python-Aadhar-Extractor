@@ -1,0 +1,102 @@
+[
+  {
+    "doc_id": "passport_valid_mrz_image",
+    "path": "data/synthetic/passport/files/passport_valid_mrz_image.pdf",
+    "variation": "clean_baseline",
+    "expected_mrz_lines": [
+      "P<INDRAO<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<<<<<",
+      "K1234567<6IND8811226F3001145<<<<<<<<<<<<<<<2"
+    ],
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  },
+  {
+    "doc_id": "passport_mrz_skew_4deg",
+    "path": "data/synthetic/passport_mrz_scans/files/passport_mrz_skew_4deg.pdf",
+    "variation": "skew_3.8deg_counterclockwise",
+    "expected_mrz_lines": [
+      "P<INDRAO<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<<<<<",
+      "K1234567<6IND8811226F3001145<<<<<<<<<<<<<<<2"
+    ],
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  },
+  {
+    "doc_id": "passport_mrz_lowres",
+    "path": "data/synthetic/passport_mrz_scans/files/passport_mrz_lowres.pdf",
+    "variation": "low_resolution_70pct_110dpi",
+    "expected_mrz_lines": [
+      "P<INDRAO<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<<<<<",
+      "K1234567<6IND8811226F3001145<<<<<<<<<<<<<<<2"
+    ],
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  },
+  {
+    "doc_id": "passport_mrz_blur_jpeg",
+    "path": "data/synthetic/passport_mrz_scans/files/passport_mrz_blur_jpeg.pdf",
+    "variation": "gaussian_blur_0.8_jpeg_q62",
+    "expected_mrz_lines": [
+      "P<INDRAO<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<<<<<",
+      "K1234567<6IND8811226F3001145<<<<<<<<<<<<<<<2"
+    ],
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  },
+  {
+    "doc_id": "passport_mrz_perspective",
+    "path": "data/synthetic/passport_mrz_scans/files/passport_mrz_perspective.pdf",
+    "variation": "mild_perspective_keystone_warp",
+    "expected_mrz_lines": [
+      "P<INDRAO<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<<<<<",
+      "K1234567<6IND8811226F3001145<<<<<<<<<<<<<<<2"
+    ],
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  }
+]

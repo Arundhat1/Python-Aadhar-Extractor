@@ -1,0 +1,108 @@
+[
+  {
+    "doc_id": "cert_degree_text",
+    "path": "data/synthetic/certificate/files/cert_degree_text.pdf",
+    "kind": "educational_degree",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "certificate",
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Ananya DemoRecipient",
+      "education.institution": "Nalanda Synthetic University",
+      "education.qualification": "Bachelor of Technology",
+      "education.department": "Computer Science",
+      "certificate.date": "18/06/2024",
+      "certificate.number": "NSU-2024-88412",
+      "certificate.issuer": "Dr. R. K. Verma",
+      "person.date_of_birth": null
+    }
+  },
+  {
+    "doc_id": "cert_diploma_text",
+    "path": "data/synthetic/certificate/files/cert_diploma_text.pdf",
+    "kind": "diploma_marksheet",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "certificate",
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Vikram MarksSample",
+      "education.institution": "Karnataka Demo Polytechnic",
+      "education.qualification": "Diploma",
+      "education.department": "Mechanical Engineering",
+      "certificate.date": "22/05/2023",
+      "certificate.number": null,
+      "certificate.issuer": "Controller of Examinations",
+      "person.date_of_birth": "14/08/2002"
+    }
+  },
+  {
+    "doc_id": "cert_course_text",
+    "path": "data/synthetic/certificate/files/cert_course_text.pdf",
+    "kind": "professional_course",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "certificate",
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Meera CloudSample",
+      "education.institution": null,
+      "education.qualification": "Professional Certificate in Cloud Architecture",
+      "education.department": null,
+      "certificate.date": "09/11/2024",
+      "certificate.number": "SCA-CLD-2024-0091",
+      "certificate.issuer": "Sahyadri Cloud Academy",
+      "person.date_of_birth": null
+    }
+  },
+  {
+    "doc_id": "cert_degree_image",
+    "path": "data/synthetic/certificate/files/cert_degree_image.pdf",
+    "kind": "educational_degree_ocr",
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "certificate",
+    "expected_fields": {
+      "person.name": "Karthik ImageTest",
+      "education.institution": "Bhopal Synthetic Institute of Technology",
+      "education.qualification": "Master of Technology",
+      "education.department": "Data Analytics",
+      "certificate.date": "12/07/2024",
+      "certificate.number": "BSIT-MT-2024-310",
+      "certificate.issuer": "Dean of Academics",
+      "person.date_of_birth": null
+    }
+  },
+  {
+    "doc_id": "cert_course_image",
+    "path": "data/synthetic/certificate/files/cert_course_image.pdf",
+    "kind": "professional_course_ocr",
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "certificate",
+    "expected_fields": {
+      "person.name": "Priya SafetyTest",
+      "education.institution": null,
+      "education.qualification": "Workplace Safety and Compliance",
+      "education.department": null,
+      "certificate.date": "04/03/2025",
+      "certificate.number": null,
+      "certificate.issuer": "Deccan Safety Council",
+      "person.date_of_birth": null
+    }
+  },
+  {
+    "doc_id": "cert_guardrail_unlabelled_date",
+    "path": "data/synthetic/certificate/files/cert_guardrail_unlabelled_date.pdf",
+    "kind": "date_and_signatory_guardrail",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "certificate",
+    "expected_manual_review": true,
+    "expected_fields": {
+      "person.name": "Neha GuardrailTest",
+      "education.institution": "Deccan Demo Institute",
+      "education.qualification": "Applied AI Workshop",
+      "education.department": null,
+      "certificate.date": "15/09/2023",
+      "certificate.number": null,
+      "certificate.issuer": "Dr. Ashok Signatory",
+      "person.date_of_birth": null
+    }
+  }
+]

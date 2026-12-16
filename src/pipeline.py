@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Callable
 
 from src.config import AppConfig, DEFAULT_CONFIG
 from src.extraction.aadhaar import extract_aadhaar
@@ -19,6 +20,7 @@ from src.preprocessing.image_processing import (
     load_image_from_path,
     preprocess_for_full_ocr,
 )
+from src.preprocessing.variants import preprocess_with_variant
 
 
 @dataclass(frozen=True)
@@ -56,8 +58,13 @@ def _empty_fields(status: str, reason: str) -> dict[str, FieldExtraction]:
     }
 
 
-def _extract_from_bgr(bgr_img, config: AppConfig) -> ExtractionResult:
-    gray_ocr, quality = preprocess_for_full_ocr(bgr_img, config=config)
+def _extract_from_bgr(
+    bgr_img,
+    config: AppConfig,
+    preprocessor: Callable[..., tuple] | None = None,
+) -> ExtractionResult:
+    prep_fn = preprocessor or preprocess_for_full_ocr
+    gray_ocr, quality = prep_fn(bgr_img, config=config)
     warnings: list[str] = []
     if quality.is_low_sharpness:
         warnings.append(
@@ -171,6 +178,42 @@ def extract_from_path(
             error=str(exc),
         )
     return _extract_from_bgr(bgr, config=config)
+
+
+def extract_from_path_with_variant(
+    image_path: str | Path,
+    variant: str = "A",
+    config: AppConfig = DEFAULT_CONFIG,
+) -> ExtractionResult:
+    """Run the full Aadhaar pipeline on an image path using a specific preprocessing variant."""
+    try:
+        bgr = load_image_from_path(image_path, config=config)
+    except ImageValidationError as exc:
+        return ExtractionResult(
+            status="invalid_image",
+            fields=_empty_fields("abstained", "invalid_image"),
+            quality=None,
+            warnings=[],
+            needs_manual_review=True,
+            review_reasons=["invalid_image"],
+            error=str(exc),
+        )
+    try:
+        return _extract_from_bgr(
+            bgr,
+            config=config,
+            preprocessor=lambda img, config=config: preprocess_with_variant(img, variant=variant, config=config),
+        )
+    except ImageValidationError as exc:
+        return ExtractionResult(
+            status="invalid_image",
+            fields=_empty_fields("abstained", "invalid_image"),
+            quality=None,
+            warnings=[],
+            needs_manual_review=True,
+            review_reasons=["invalid_image"],
+            error=str(exc),
+        )
 
 
 def extract_from_bytes(

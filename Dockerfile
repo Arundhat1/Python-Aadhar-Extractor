@@ -3,7 +3,8 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     APP_ENV=production \
-    PORT=8000
+    APP_HOST=0.0.0.0 \
+    APP_PORT=8008
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr \
@@ -21,6 +22,9 @@ COPY src/ ./src/
 RUN useradd --create-home --shell /bin/bash appuser
 USER appuser
 
-EXPOSE 8000
+EXPOSE 8008
 
-CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import os, urllib.request; p=os.environ.get('APP_PORT','8008'); urllib.request.urlopen(f'http://127.0.0.1:{p}/health', timeout=3)" || exit 1
+
+CMD ["python", "-m", "src.server", "--host", "0.0.0.0"]

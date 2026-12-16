@@ -13,10 +13,13 @@ data/raw/
 *.webp
 *.pdf
 
-# Explicit exceptions for sanitized synthetic fixtures
+# Explicit exceptions for sanitized synthetic fixtures and extension icons
 !data/
 !data/synthetic/
 !data/synthetic/**
+!extension/
+!extension/icons/
+!extension/icons/*.png
 
 # Pipeline outputs, mismatch logs, and generated CSVs
 output/
@@ -39,6 +42,13 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Packaging & build outputs
+build/
+dist/
+*.exe
+*.msi
+*.manifest
 
 # Large model weights and binaries
 frozen_east_text_detection.pb

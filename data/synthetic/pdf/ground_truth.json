@@ -1,0 +1,178 @@
+[
+  {
+    "doc_id": "pdf_text_aadhaar",
+    "path": "data/synthetic/pdf/files/pdf_text_aadhaar.pdf",
+    "kind": "text_layer",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "aadhaar",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Aarav Testuser",
+      "person.date_of_birth": "14/05/1992",
+      "person.gender": "Male",
+      "identity.aadhaar_number": "999000000011"
+    }
+  },
+  {
+    "doc_id": "pdf_text_pan",
+    "path": "data/synthetic/pdf/files/pdf_text_pan.pdf",
+    "kind": "text_layer",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "pan",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.pan_number": "ABCDE1234F",
+      "person.name": "ROHAN TESTCARD",
+      "person.fathers_name": "SURESH TESTCARD",
+      "person.date_of_birth": "18/07/1991"
+    }
+  },
+  {
+    "doc_id": "pdf_text_resume",
+    "path": "data/synthetic/pdf/files/pdf_text_resume.pdf",
+    "kind": "text_layer",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "resume",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": true,
+    "expected_fields": {
+      "person.name": "Kavya Pdfdemo",
+      "person.phone": "+91 9811223344",
+      "person.email": "kavya.pdf@example.org",
+      "person.address": "12 Lotus Enclave, Jaipur 302001",
+      "employment.designation": "Lead ML Engineer",
+      "employment.company": "Aravalli Data Labs Pvt Ltd",
+      "employment.experience": "4 years",
+      "education.qualification": "M.Tech",
+      "education.department": "Computer Science",
+      "education.institution": "Jaipur Synthetic Institute"
+    }
+  },
+  {
+    "doc_id": "pdf_image_aadhaar",
+    "path": "data/synthetic/pdf/files/pdf_image_aadhaar.pdf",
+    "kind": "image_only",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "aadhaar",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Aarav Testuser",
+      "person.date_of_birth": "14/05/1992",
+      "person.gender": "Male",
+      "identity.aadhaar_number": "999000000011"
+    }
+  },
+  {
+    "doc_id": "pdf_image_pan",
+    "path": "data/synthetic/pdf/files/pdf_image_pan.pdf",
+    "kind": "image_only",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "pan",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.pan_number": "ABCDE1234F",
+      "person.name": "Rohan Demoplayer",
+      "person.fathers_name": "Suresh Demoplayer",
+      "person.date_of_birth": "18/07/1991"
+    }
+  },
+  {
+    "doc_id": "pdf_image_resume",
+    "path": "data/synthetic/pdf/files/pdf_image_resume.pdf",
+    "kind": "image_only",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "resume",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": true,
+    "expected_fields": {
+      "person.name": "Aditi Sampleperson",
+      "person.address": "42 MG Road, Pune, Maharashtra 411001",
+      "person.phone": "+91 9876543210",
+      "person.email": "aditi.sample@example.org",
+      "person.date_of_birth": "12/09/1995",
+      "person.gender": "Female",
+      "employment.designation": "Senior Backend Engineer",
+      "employment.company": "Nimbus Cloud Solutions Pvt Ltd",
+      "employment.experience": "5 years",
+      "education.qualification": "B.Tech",
+      "education.department": "Computer Science",
+      "education.institution": "Pune Institute of Demo Technology"
+    }
+  },
+  {
+    "doc_id": "pdf_multipage_aadhaar",
+    "path": "data/synthetic/pdf/files/pdf_multipage_aadhaar.pdf",
+    "kind": "text_layer_multipage",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "aadhaar",
+    "expected_page_count": 2,
+    "expected_pages_processed": 1,
+    "expected_manual_review": true,
+    "expected_status": "partial",
+    "expected_review_reason": "multipage_pdf_page1_only",
+    "expected_fields": {
+      "person.name": "Priya Demofixture",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.aadhaar_number": "999000000024"
+    }
+  },
+  {
+    "doc_id": "pdf_mixed_text_and_image",
+    "path": "data/synthetic/pdf/files/pdf_mixed_text_and_image.pdf",
+    "kind": "mixed_text_and_image",
+    "expected_http_status": 200,
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "aadhaar",
+    "expected_page_count": 1,
+    "expected_pages_processed": 1,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "person.name": "Priya Demofixture",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.aadhaar_number": "999000000024"
+    }
+  },
+  {
+    "doc_id": "pdf_encrypted",
+    "path": "data/synthetic/pdf/files/pdf_encrypted.pdf",
+    "kind": "encrypted_reject",
+    "expected_http_status": 422,
+    "expected_status": "invalid_pdf",
+    "expected_fields": {}
+  },
+  {
+    "doc_id": "pdf_corrupt",
+    "path": "data/synthetic/pdf/files/pdf_corrupt.pdf",
+    "kind": "corrupt_reject",
+    "expected_http_status": 422,
+    "expected_status": "invalid_pdf",
+    "expected_fields": {}
+  },
+  {
+    "doc_id": "pdf_zeropage",
+    "path": "data/synthetic/pdf/files/pdf_zeropage.pdf",
+    "kind": "zeropage_reject",
+    "expected_http_status": 422,
+    "expected_status": "invalid_pdf",
+    "expected_fields": {}
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "doc_id": "passport_valid_mrz_text",
+    "path": "data/synthetic/passport/files/passport_valid_mrz_text.pdf",
+    "kind": "valid_mrz_text",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": true,
+    "expected_expired": false,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.passport_number": "Z9876543",
+      "person.name": "AARAV KUMAR VERMA",
+      "person.date_of_birth": "14/05/1992",
+      "person.gender": "Male",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "10/08/2031",
+      "identity.passport_issue_date": "11/08/2021",
+      "identity.place_of_issue": "BENGALURU",
+      "person.address": "42 Lavelle Road, Bengaluru 560001"
+    }
+  },
+  {
+    "doc_id": "passport_valid_mrz_image",
+    "path": "data/synthetic/passport/files/passport_valid_mrz_image.pdf",
+    "kind": "valid_mrz_image_ocr",
+    "expected_input_format": "pdf_image",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": true,
+    "expected_expired": false,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.passport_number": "K1234567",
+      "person.name": "PRIYA DEVI RAO",
+      "person.date_of_birth": "22/11/1988",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "14/01/2030",
+      "identity.passport_issue_date": "15/01/2020",
+      "identity.place_of_issue": "MUMBAI",
+      "person.address": "18 Worli Sea Face, Mumbai 400018"
+    }
+  },
+  {
+    "doc_id": "passport_no_mrz_text",
+    "path": "data/synthetic/passport/files/passport_no_mrz_text.pdf",
+    "kind": "visual_only_no_mrz",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": false,
+    "expected_manual_review": true,
+    "expected_fields": {
+      "identity.passport_number": "M7654321",
+      "person.name": "ROHAN PATEL",
+      "person.date_of_birth": "03/04/1995",
+      "person.gender": "Male",
+      "identity.nationality": "INDIAN",
+      "identity.passport_expiry": "19/03/2032",
+      "identity.passport_issue_date": "20/03/2022",
+      "identity.place_of_issue": "AHMEDABAD",
+      "person.address": null
+    }
+  },
+  {
+    "doc_id": "passport_expired_text",
+    "path": "data/synthetic/passport/files/passport_expired_text.pdf",
+    "kind": "expired_passport_valid_mrz",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": true,
+    "expected_expired": true,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.passport_number": "H5544332",
+      "person.name": "MEERA NAIR",
+      "person.date_of_birth": "18/07/1990",
+      "person.gender": "Female",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "04/06/2024",
+      "identity.passport_issue_date": "05/06/2014",
+      "identity.place_of_issue": "KOCHI",
+      "person.address": null
+    }
+  },
+  {
+    "doc_id": "passport_invalid_mrz_check_text",
+    "path": "data/synthetic/passport/files/passport_invalid_mrz_check_text.pdf",
+    "kind": "invalid_mrz_check_digit",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": false,
+    "expected_manual_review": true,
+    "expected_invalid_fields": [
+      "identity.passport_number"
+    ],
+    "expected_fields": {
+      "identity.passport_number": null,
+      "person.name": "DEV SHARMA",
+      "person.date_of_birth": "10/02/1991",
+      "person.gender": "Male",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "15/05/2031",
+      "identity.passport_issue_date": null,
+      "identity.place_of_issue": null,
+      "person.address": null
+    }
+  },
+  {
+    "doc_id": "passport_issue_place_address_text",
+    "path": "data/synthetic/passport/files/passport_issue_place_address_text.pdf",
+    "kind": "issue_place_multiline_address",
+    "expected_input_format": "pdf_text",
+    "expected_document_type": "passport",
+    "expected_mrz_valid": true,
+    "expected_expired": false,
+    "expected_manual_review": false,
+    "expected_fields": {
+      "identity.passport_number": "N4455667",
+      "person.name": "KABIR JOSHI",
+      "person.date_of_birth": "09/09/1994",
+      "person.gender": "Male",
+      "identity.nationality": "IND",
+      "identity.passport_expiry": "11/02/2033",
+      "identity.passport_issue_date": "12/02/2023",
+      "identity.place_of_issue": "PUNE",
+      "person.address": "10 FC Road, Pune, Maharashtra 411004"
+    }
+  }
+]

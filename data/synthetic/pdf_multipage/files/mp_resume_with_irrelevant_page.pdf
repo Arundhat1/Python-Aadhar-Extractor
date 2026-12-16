@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 484 >>
+stream
+BT
+/F1 13 Tf
+1 0 0 1 54 750 Tm (SYNTHETIC RESUME WITH IRRELEVANT PAGE - NOT A REAL PERSON) Tj
+1 0 0 1 54 726 Tm (Deepa AppendixDemo) Tj
+1 0 0 1 54 702 Tm (Phone: +91 9888990011) Tj
+1 0 0 1 54 678 Tm (Email: deepa.appendix@example.org) Tj
+1 0 0 1 54 654 Tm (WORK EXPERIENCE) Tj
+1 0 0 1 54 630 Tm (MLOps Engineer at Konkan Compute Pvt Ltd \(3 years\)) Tj
+1 0 0 1 54 606 Tm (EDUCATION) Tj
+1 0 0 1 54 582 Tm (B.Tech in Electronics) Tj
+1 0 0 1 54 558 Tm (Nagpur Synthetic Institute) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 241 >>
+stream
+BT
+/F1 13 Tf
+1 0 0 1 54 750 Tm (APPENDIX B: TRAVEL REIMBURSEMENT POLICY) Tj
+1 0 0 1 54 726 Tm (All mileage claims must be submitted before Friday noon.) Tj
+1 0 0 1 54 702 Tm (Standard stationery receipts require departmental signoff.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000000851 00000 n 
+0000000977 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1268
+%%EOF

@@ -1,0 +1,74 @@
+{
+  "verification_type": "live_local_server_http_api_preflight_not_desktop_chrome_ui",
+  "backend_startup_command": ".venv/Scripts/python.exe -m src.server --host 127.0.0.1 --port 8008",
+  "health_status_code": 200,
+  "health_body": {
+    "status": "ok",
+    "env": "development",
+    "tesseract_configured": "true",
+    "gliner_loaded": "false"
+  },
+  "desktop_chrome_version_detected": "159.0.8154.59",
+  "desktop_chrome_e2e_blocker": "Google Chrome 159.0.8154.59 ignores --load-extension for unpacked extensions and requires interactive Developer mode + native Windows folder/file dialogs via chrome://extensions UI.",
+  "workflows": [
+    {
+      "expected_workflow": "aadhaar",
+      "fixture_path": "data/synthetic/images/synth_001.png",
+      "fixture_sha256": "ea7241fae8ec5c795e0acb6b409f1a4420019e7bd75fa872b24e91bbd10a1d03",
+      "http_status": 200,
+      "document_type": "aadhaar",
+      "status": "success",
+      "extraction_method": "deterministic_aadhaar",
+      "gliner_status": "not_required",
+      "needs_manual_review": false,
+      "extracted_field_keys": [
+        "identity.aadhaar_number",
+        "person.date_of_birth",
+        "person.gender",
+        "person.name"
+      ]
+    },
+    {
+      "expected_workflow": "pan",
+      "fixture_path": "data/synthetic/multidoc/images/pan_001.png",
+      "fixture_sha256": "de0c6142a759125d5879743e8c7cda34c9f1c86d9f1ceb0b9615e38f61b297a5",
+      "http_status": 200,
+      "document_type": "pan",
+      "status": "success",
+      "extraction_method": "deterministic_pan",
+      "gliner_status": "not_required",
+      "needs_manual_review": false,
+      "extracted_field_keys": [
+        "identity.pan_number",
+        "person.date_of_birth",
+        "person.fathers_name",
+        "person.name"
+      ]
+    },
+    {
+      "expected_workflow": "resume",
+      "fixture_path": "data/synthetic/multidoc/images/resume_001.png",
+      "fixture_sha256": "8056d2fb7ff3c2674f25b4515fe641cbd562978c0f85206b690503ef9fc24cd2",
+      "http_status": 200,
+      "document_type": "resume",
+      "status": "partial",
+      "extraction_method": "gliner_combined_resume",
+      "gliner_status": "loaded",
+      "needs_manual_review": true,
+      "extracted_field_keys": [
+        "education.department",
+        "education.institution",
+        "education.qualification",
+        "employment.company",
+        "employment.designation",
+        "employment.experience",
+        "person.address",
+        "person.date_of_birth",
+        "person.email",
+        "person.gender",
+        "person.name",
+        "person.phone"
+      ]
+    }
+  ]
+}

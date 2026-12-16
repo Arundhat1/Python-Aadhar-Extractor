@@ -1,0 +1,1732 @@
+{
+  "environment": {
+    "tesseract_version": "5.5.0.20241111",
+    "pytesseract_version": "0.3.13",
+    "rapidocr_version": "3.10.1",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "rapidocr_dir_mib": 52.24,
+    "onnxruntime_dir_mib": 52.16,
+    "en_model_metadata": {
+      "det_checkpoint": "ch_PP-OCRv5_det_mobile.onnx",
+      "cls_checkpoint": "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
+      "rec_checkpoint": "en_PP-OCRv5_rec_mobile.onnx",
+      "ocr_version": "PP-OCRv5",
+      "inference_backend": "onnxruntime",
+      "license": "Apache-2.0"
+    },
+    "devanagari_model_metadata": {
+      "det_checkpoint": "ch_PP-OCRv5_det_mobile.onnx",
+      "cls_checkpoint": "ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
+      "rec_checkpoint": "devanagari_PP-OCRv5_rec_mobile.onnx",
+      "ocr_version": "PP-OCRv5",
+      "inference_backend": "onnxruntime",
+      "license": "Apache-2.0"
+    }
+  },
+  "aadhaar": {
+    "tesseract": {
+      "strategy": "tesseract",
+      "cold_load_s": 0.0,
+      "peak_rss_mib": 82.58,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 4.4375,
+      "real_in_sample_n8": {
+        "n_docs": 8,
+        "n_extractable": 8,
+        "exact_4of4": 2,
+        "manual_review_count": 8,
+        "verhoeff_valid_accepted": 5,
+        "verhoeff_rejected_count": 1,
+        "guardrail_safe_aadhaar": 0,
+        "n_guardrail": 0,
+        "avg_latency_s": 0.9106,
+        "median_latency_s": 0.9121,
+        "p95_latency_s": 1.1762,
+        "fields": {
+          "name": {
+            "correct": 3,
+            "incorrect_accepted": 3,
+            "false_positives": 3,
+            "missing_or_abstained": 2,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 1,
+            "precision": 0.5,
+            "recall": 0.375,
+            "coverage": 0.75
+          },
+          "dob": {
+            "correct": 4,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 3,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8,
+            "recall": 0.5,
+            "coverage": 0.625
+          },
+          "gender": {
+            "correct": 7,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 0.875,
+            "coverage": 0.875
+          },
+          "aadhaar": {
+            "correct": 4,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 3,
+            "rejected_checksum": 1,
+            "abstained_low_conf": 1,
+            "precision": 0.8,
+            "recall": 0.5,
+            "coverage": 0.625
+          }
+        },
+        "per_doc_signatures": {
+          "real_01": "1111",
+          "real_02": "X111",
+          "real_03": "--1-",
+          "real_04": "XX1-",
+          "real_05": "X-1X",
+          "real_06": "1111",
+          "real_07": "--1-",
+          "real_08": "11-1"
+        }
+      },
+      "synthetic_n22": {
+        "n_docs": 22,
+        "n_extractable": 16,
+        "exact_4of4": 16,
+        "manual_review_count": 7,
+        "verhoeff_valid_accepted": 16,
+        "verhoeff_rejected_count": 2,
+        "guardrail_safe_aadhaar": 6,
+        "n_guardrail": 6,
+        "avg_latency_s": 0.5467,
+        "median_latency_s": 0.484,
+        "p95_latency_s": 0.8068,
+        "fields": {
+          "name": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "gender": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "per_doc_signatures": {
+          "synth_001": "1111",
+          "synth_002": "1111",
+          "synth_003": "1111",
+          "synth_004": "1111",
+          "synth_005": "1111",
+          "synth_006": "1111",
+          "synth_007": "1111",
+          "synth_008": "1111",
+          "synth_009": "1111",
+          "synth_010": "1111",
+          "synth_011": "1111",
+          "synth_012": "1111",
+          "synth_013": "1111",
+          "synth_014": "1111",
+          "synth_015": "----",
+          "synth_016": "111-",
+          "synth_017": "111-",
+          "synth_018": "111-",
+          "synth_019": "111-",
+          "synth_020": "111-",
+          "synth_021": "1111",
+          "synth_022": "1111"
+        }
+      }
+    },
+    "rapidocr_en": {
+      "strategy": "rapidocr_en",
+      "cold_load_s": 1.038,
+      "peak_rss_mib": 630.71,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 551.6406,
+      "real_in_sample_n8": {
+        "n_docs": 8,
+        "n_extractable": 8,
+        "exact_4of4": 1,
+        "manual_review_count": 6,
+        "verhoeff_valid_accepted": 7,
+        "verhoeff_rejected_count": 0,
+        "guardrail_safe_aadhaar": 0,
+        "n_guardrail": 0,
+        "avg_latency_s": 2.9876,
+        "median_latency_s": 2.6994,
+        "p95_latency_s": 4.4886,
+        "fields": {
+          "name": {
+            "correct": 1,
+            "incorrect_accepted": 6,
+            "false_positives": 6,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 1,
+            "precision": 0.1429,
+            "recall": 0.125,
+            "coverage": 0.875
+          },
+          "dob": {
+            "correct": 3,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 4,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.75,
+            "recall": 0.375,
+            "coverage": 0.5
+          },
+          "gender": {
+            "correct": 8,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          }
+        },
+        "per_doc_signatures": {
+          "real_01": "X-11",
+          "real_02": "X-11",
+          "real_03": "X111",
+          "real_04": "XX11",
+          "real_05": "X11X",
+          "real_06": "1111",
+          "real_07": "--1-",
+          "real_08": "X-11"
+        }
+      },
+      "synthetic_n22": {
+        "n_docs": 22,
+        "n_extractable": 16,
+        "exact_4of4": 16,
+        "manual_review_count": 6,
+        "verhoeff_valid_accepted": 16,
+        "verhoeff_rejected_count": 3,
+        "guardrail_safe_aadhaar": 6,
+        "n_guardrail": 6,
+        "avg_latency_s": 2.9925,
+        "median_latency_s": 2.562,
+        "p95_latency_s": 5.0658,
+        "fields": {
+          "name": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "gender": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "per_doc_signatures": {
+          "synth_001": "1111",
+          "synth_002": "1111",
+          "synth_003": "1111",
+          "synth_004": "1111",
+          "synth_005": "1111",
+          "synth_006": "1111",
+          "synth_007": "1111",
+          "synth_008": "1111",
+          "synth_009": "1111",
+          "synth_010": "1111",
+          "synth_011": "1111",
+          "synth_012": "1111",
+          "synth_013": "1111",
+          "synth_014": "1111",
+          "synth_015": "----",
+          "synth_016": "111-",
+          "synth_017": "111-",
+          "synth_018": "111-",
+          "synth_019": "111-",
+          "synth_020": "111-",
+          "synth_021": "1111",
+          "synth_022": "1111"
+        }
+      }
+    },
+    "rapidocr_devanagari": {
+      "strategy": "rapidocr_devanagari",
+      "cold_load_s": 1.0021,
+      "peak_rss_mib": 638.14,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 559.3281,
+      "real_in_sample_n8": {
+        "n_docs": 8,
+        "n_extractable": 8,
+        "exact_4of4": 2,
+        "manual_review_count": 3,
+        "verhoeff_valid_accepted": 7,
+        "verhoeff_rejected_count": 0,
+        "guardrail_safe_aadhaar": 0,
+        "n_guardrail": 0,
+        "avg_latency_s": 3.1365,
+        "median_latency_s": 2.9029,
+        "p95_latency_s": 4.4919,
+        "fields": {
+          "name": {
+            "correct": 3,
+            "incorrect_accepted": 5,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.375,
+            "recall": 0.375,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          },
+          "gender": {
+            "correct": 8,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          }
+        },
+        "per_doc_signatures": {
+          "real_01": "1111",
+          "real_02": "X111",
+          "real_03": "X111",
+          "real_04": "XX11",
+          "real_05": "X11X",
+          "real_06": "1111",
+          "real_07": "1-1-",
+          "real_08": "X111"
+        }
+      },
+      "synthetic_n22": {
+        "n_docs": 22,
+        "n_extractable": 16,
+        "exact_4of4": 15,
+        "manual_review_count": 6,
+        "verhoeff_valid_accepted": 16,
+        "verhoeff_rejected_count": 3,
+        "guardrail_safe_aadhaar": 6,
+        "n_guardrail": 6,
+        "avg_latency_s": 2.9988,
+        "median_latency_s": 2.4844,
+        "p95_latency_s": 4.9102,
+        "fields": {
+          "name": {
+            "correct": 15,
+            "incorrect_accepted": 1,
+            "false_positives": 6,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7143,
+            "recall": 0.9375,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "gender": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "per_doc_signatures": {
+          "synth_001": "1111",
+          "synth_002": "1111",
+          "synth_003": "1111",
+          "synth_004": "1111",
+          "synth_005": "1111",
+          "synth_006": "X111",
+          "synth_007": "1111",
+          "synth_008": "1111",
+          "synth_009": "1111",
+          "synth_010": "1111",
+          "synth_011": "1111",
+          "synth_012": "1111",
+          "synth_013": "1111",
+          "synth_014": "1111",
+          "synth_015": "----",
+          "synth_016": "X11-",
+          "synth_017": "111-",
+          "synth_018": "X11-",
+          "synth_019": "X11-",
+          "synth_020": "X11-",
+          "synth_021": "1111",
+          "synth_022": "1111"
+        }
+      }
+    },
+    "fallback_rapidocr_en": {
+      "strategy": "fallback_tesseract_plus_rapidocr_en",
+      "tess_load_s": 0.0,
+      "fallback_cold_load_s": 0.8666,
+      "peak_rss_mib": 630.02,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 261.7969,
+      "real_in_sample_n8": {
+        "n_docs": 8,
+        "n_extractable": 8,
+        "exact_4of4": 3,
+        "manual_review_count": 8,
+        "verhoeff_valid_accepted": 7,
+        "verhoeff_rejected_count": 0,
+        "guardrail_safe_aadhaar": 0,
+        "n_guardrail": 0,
+        "avg_latency_s": 2.9369,
+        "median_latency_s": 3.1658,
+        "p95_latency_s": 6.1141,
+        "fields": {
+          "name": {
+            "correct": 3,
+            "incorrect_accepted": 4,
+            "false_positives": 4,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 1,
+            "precision": 0.4286,
+            "recall": 0.375,
+            "coverage": 0.875
+          },
+          "dob": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          },
+          "gender": {
+            "correct": 8,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          }
+        },
+        "per_doc_signatures": {
+          "real_01": "1111",
+          "real_02": "X111",
+          "real_03": "X111[aadhaar_invalid_or_missing,incomplete_demographics]",
+          "real_04": "XX11[aadhaar_invalid_or_missing]",
+          "real_05": "X11X[incomplete_demographics]",
+          "real_06": "1111",
+          "real_07": "--1-[aadhaar_invalid_or_missing,incomplete_demographics]",
+          "real_08": "1111[incomplete_demographics]"
+        }
+      },
+      "real_fallback_stats": {
+        "triggered_docs": 5,
+        "fallback_pct": 62.5,
+        "trigger_breakdown": {
+          "empty_ocr": 0,
+          "aadhaar_invalid_or_missing": 3,
+          "incomplete_demographics": 4
+        },
+        "avg_tess_latency_s": 0.8268,
+        "avg_fb_latency_when_triggered_s": 3.0252,
+        "avg_total_latency_s": 2.9369,
+        "fields_recovered_by_fallback": 6,
+        "conflicts_detected_for_review": 4
+      },
+      "synthetic_n22": {
+        "n_docs": 22,
+        "n_extractable": 16,
+        "exact_4of4": 16,
+        "manual_review_count": 7,
+        "verhoeff_valid_accepted": 16,
+        "verhoeff_rejected_count": 2,
+        "guardrail_safe_aadhaar": 6,
+        "n_guardrail": 6,
+        "avg_latency_s": 1.681,
+        "median_latency_s": 0.4365,
+        "p95_latency_s": 5.8042,
+        "fields": {
+          "name": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "gender": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "per_doc_signatures": {
+          "synth_001": "1111",
+          "synth_002": "1111",
+          "synth_003": "1111",
+          "synth_004": "1111",
+          "synth_005": "1111",
+          "synth_006": "1111",
+          "synth_007": "1111",
+          "synth_008": "1111",
+          "synth_009": "1111",
+          "synth_010": "1111",
+          "synth_011": "1111",
+          "synth_012": "1111",
+          "synth_013": "1111",
+          "synth_014": "1111",
+          "synth_015": "----[empty_ocr,aadhaar_invalid_or_missing,incomplete_demographics]",
+          "synth_016": "111-[aadhaar_invalid_or_missing]",
+          "synth_017": "111-[aadhaar_invalid_or_missing]",
+          "synth_018": "111-[aadhaar_invalid_or_missing]",
+          "synth_019": "111-[aadhaar_invalid_or_missing]",
+          "synth_020": "111-[aadhaar_invalid_or_missing]",
+          "synth_021": "1111",
+          "synth_022": "1111"
+        }
+      },
+      "synthetic_fallback_stats": {
+        "triggered_docs": 6,
+        "fallback_pct": 27.3,
+        "trigger_breakdown": {
+          "empty_ocr": 1,
+          "aadhaar_invalid_or_missing": 6,
+          "incomplete_demographics": 1
+        },
+        "avg_tess_latency_s": 0.4929,
+        "avg_fb_latency_when_triggered_s": 4.3563,
+        "avg_total_latency_s": 1.681,
+        "fields_recovered_by_fallback": 0,
+        "conflicts_detected_for_review": 0
+      }
+    },
+    "fallback_rapidocr_devanagari": {
+      "strategy": "fallback_tesseract_plus_rapidocr_devanagari",
+      "tess_load_s": 0.0,
+      "fallback_cold_load_s": 0.9686,
+      "peak_rss_mib": 629.39,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 263.9844,
+      "real_in_sample_n8": {
+        "n_docs": 8,
+        "n_extractable": 8,
+        "exact_4of4": 3,
+        "manual_review_count": 8,
+        "verhoeff_valid_accepted": 7,
+        "verhoeff_rejected_count": 0,
+        "guardrail_safe_aadhaar": 0,
+        "n_guardrail": 0,
+        "avg_latency_s": 3.0921,
+        "median_latency_s": 3.1097,
+        "p95_latency_s": 6.1644,
+        "fields": {
+          "name": {
+            "correct": 4,
+            "incorrect_accepted": 4,
+            "false_positives": 4,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.5,
+            "recall": 0.5,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          },
+          "gender": {
+            "correct": 8,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 6,
+            "incorrect_accepted": 1,
+            "false_positives": 1,
+            "missing_or_abstained": 1,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "coverage": 0.875
+          }
+        },
+        "per_doc_signatures": {
+          "real_01": "1111",
+          "real_02": "X111",
+          "real_03": "X111[aadhaar_invalid_or_missing,incomplete_demographics]",
+          "real_04": "XX11[aadhaar_invalid_or_missing]",
+          "real_05": "X11X[incomplete_demographics]",
+          "real_06": "1111",
+          "real_07": "1-1-[aadhaar_invalid_or_missing,incomplete_demographics]",
+          "real_08": "1111[incomplete_demographics]"
+        }
+      },
+      "real_fallback_stats": {
+        "triggered_docs": 5,
+        "fallback_pct": 62.5,
+        "trigger_breakdown": {
+          "empty_ocr": 0,
+          "aadhaar_invalid_or_missing": 3,
+          "incomplete_demographics": 4
+        },
+        "avg_tess_latency_s": 0.8237,
+        "avg_fb_latency_when_triggered_s": 3.2636,
+        "avg_total_latency_s": 3.0921,
+        "fields_recovered_by_fallback": 7,
+        "conflicts_detected_for_review": 4
+      },
+      "synthetic_n22": {
+        "n_docs": 22,
+        "n_extractable": 16,
+        "exact_4of4": 16,
+        "manual_review_count": 7,
+        "verhoeff_valid_accepted": 16,
+        "verhoeff_rejected_count": 2,
+        "guardrail_safe_aadhaar": 6,
+        "n_guardrail": 6,
+        "avg_latency_s": 1.6502,
+        "median_latency_s": 0.4446,
+        "p95_latency_s": 5.639,
+        "fields": {
+          "name": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "dob": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "gender": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 5,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 1.0
+          },
+          "aadhaar": {
+            "correct": 16,
+            "incorrect_accepted": 0,
+            "false_positives": 0,
+            "missing_or_abstained": 0,
+            "rejected_checksum": 0,
+            "abstained_low_conf": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "per_doc_signatures": {
+          "synth_001": "1111",
+          "synth_002": "1111",
+          "synth_003": "1111",
+          "synth_004": "1111",
+          "synth_005": "1111",
+          "synth_006": "1111",
+          "synth_007": "1111",
+          "synth_008": "1111",
+          "synth_009": "1111",
+          "synth_010": "1111",
+          "synth_011": "1111",
+          "synth_012": "1111",
+          "synth_013": "1111",
+          "synth_014": "1111",
+          "synth_015": "----[empty_ocr,aadhaar_invalid_or_missing,incomplete_demographics]",
+          "synth_016": "111-[aadhaar_invalid_or_missing]",
+          "synth_017": "111-[aadhaar_invalid_or_missing]",
+          "synth_018": "111-[aadhaar_invalid_or_missing]",
+          "synth_019": "111-[aadhaar_invalid_or_missing]",
+          "synth_020": "111-[aadhaar_invalid_or_missing]",
+          "synth_021": "1111",
+          "synth_022": "1111"
+        }
+      },
+      "synthetic_fallback_stats": {
+        "triggered_docs": 6,
+        "fallback_pct": 27.3,
+        "trigger_breakdown": {
+          "empty_ocr": 1,
+          "aadhaar_invalid_or_missing": 6,
+          "incomplete_demographics": 1
+        },
+        "avg_tess_latency_s": 0.5014,
+        "avg_fb_latency_when_triggered_s": 4.2121,
+        "avg_total_latency_s": 1.6502,
+        "fields_recovered_by_fallback": 0,
+        "conflicts_detected_for_review": 4
+      }
+    }
+  },
+  "passport": {
+    "tesseract": {
+      "strategy": "tesseract",
+      "cold_load_s": 0.0,
+      "warm_latency_prep_s": 0.465,
+      "warm_latency_raw_s": null,
+      "peak_rss_mib": 173.07,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 0.0938,
+      "ocr_image_preprocessed": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 46,
+        "line2_length": 44,
+        "exact_44_each": false,
+        "fillers_preserved": false,
+        "parser_accepted_structural": false,
+        "passport_cd_valid": null,
+        "dob_cd_valid": null,
+        "expiry_cd_valid": null,
+        "composite_cd_valid": null,
+        "failure_classification": "ocr_substitution_causing_mrz_structural_failure",
+        "errors": [
+          "mrz_invalid_line_length"
+        ],
+        "review_reasons": [
+          "mrz_invalid_line_length"
+        ],
+        "exact_nonnull": "3/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.name": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.date_of_birth": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.gender": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.nationality": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_expiry": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_issue_date": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.place_of_issue": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "ocr_image_raw_bgr": null,
+      "text_layer_parser_baselines": [
+        {
+          "mrz_detected": true,
+          "both_lines_detected": true,
+          "line1_length": 44,
+          "line2_length": 44,
+          "exact_44_each": true,
+          "fillers_preserved": true,
+          "parser_accepted_structural": true,
+          "passport_cd_valid": true,
+          "dob_cd_valid": true,
+          "expiry_cd_valid": true,
+          "composite_cd_valid": true,
+          "failure_classification": "success",
+          "errors": [],
+          "review_reasons": [],
+          "exact_nonnull": "9/9",
+          "fields": {
+            "identity.passport_number": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.name": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.date_of_birth": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.gender": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.nationality": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_expiry": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_issue_date": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.place_of_issue": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.address": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            }
+          },
+          "doc_id": "passport_valid_mrz_text",
+          "note": "text_layer_parser_baseline_not_ocr"
+        },
+        {
+          "mrz_detected": false,
+          "both_lines_detected": false,
+          "line1_length": 0,
+          "line2_length": 0,
+          "exact_44_each": false,
+          "fillers_preserved": false,
+          "parser_accepted_structural": false,
+          "passport_cd_valid": null,
+          "dob_cd_valid": null,
+          "expiry_cd_valid": null,
+          "composite_cd_valid": null,
+          "failure_classification": "ocr_mrz_not_detected",
+          "errors": [],
+          "review_reasons": [
+            "passport_mrz_not_detected"
+          ],
+          "exact_nonnull": "8/8",
+          "fields": {
+            "identity.passport_number": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.name": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.date_of_birth": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.gender": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.nationality": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_expiry": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_issue_date": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.place_of_issue": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.address": {
+              "exact": true,
+              "accepted": false,
+              "status": "not_found",
+              "tn": true
+            }
+          },
+          "doc_id": "passport_no_mrz_text",
+          "note": "text_layer_parser_baseline_not_ocr"
+        },
+        {
+          "mrz_detected": true,
+          "both_lines_detected": true,
+          "line1_length": 44,
+          "line2_length": 44,
+          "exact_44_each": true,
+          "fillers_preserved": true,
+          "parser_accepted_structural": true,
+          "passport_cd_valid": true,
+          "dob_cd_valid": true,
+          "expiry_cd_valid": true,
+          "composite_cd_valid": true,
+          "failure_classification": "success",
+          "errors": [],
+          "review_reasons": [],
+          "exact_nonnull": "8/8",
+          "fields": {
+            "identity.passport_number": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.name": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.date_of_birth": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.gender": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.nationality": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_expiry": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_issue_date": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.place_of_issue": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.address": {
+              "exact": true,
+              "accepted": false,
+              "status": "not_found",
+              "tn": true
+            }
+          },
+          "doc_id": "passport_expired_text",
+          "note": "text_layer_parser_baseline_not_ocr"
+        },
+        {
+          "mrz_detected": true,
+          "both_lines_detected": true,
+          "line1_length": 44,
+          "line2_length": 44,
+          "exact_44_each": true,
+          "fillers_preserved": true,
+          "parser_accepted_structural": true,
+          "passport_cd_valid": false,
+          "dob_cd_valid": true,
+          "expiry_cd_valid": true,
+          "composite_cd_valid": true,
+          "failure_classification": "mrz_check_digit_failure",
+          "errors": [
+            "mrz_passport_check_digit_failed"
+          ],
+          "review_reasons": [
+            "mrz_passport_check_digit_failed"
+          ],
+          "exact_nonnull": "5/5",
+          "fields": {
+            "identity.passport_number": {
+              "exact": true,
+              "accepted": false,
+              "status": "rejected_checksum",
+              "tn": true
+            },
+            "person.name": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.date_of_birth": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.gender": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.nationality": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_expiry": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_issue_date": {
+              "exact": true,
+              "accepted": false,
+              "status": "not_found",
+              "tn": true
+            },
+            "identity.place_of_issue": {
+              "exact": true,
+              "accepted": false,
+              "status": "not_found",
+              "tn": true
+            },
+            "person.address": {
+              "exact": true,
+              "accepted": false,
+              "status": "not_found",
+              "tn": true
+            }
+          },
+          "doc_id": "passport_invalid_mrz_check_text",
+          "note": "text_layer_parser_baseline_not_ocr"
+        },
+        {
+          "mrz_detected": true,
+          "both_lines_detected": true,
+          "line1_length": 44,
+          "line2_length": 44,
+          "exact_44_each": true,
+          "fillers_preserved": true,
+          "parser_accepted_structural": true,
+          "passport_cd_valid": true,
+          "dob_cd_valid": true,
+          "expiry_cd_valid": true,
+          "composite_cd_valid": true,
+          "failure_classification": "success",
+          "errors": [],
+          "review_reasons": [],
+          "exact_nonnull": "9/9",
+          "fields": {
+            "identity.passport_number": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.name": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.date_of_birth": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.gender": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.nationality": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_expiry": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.passport_issue_date": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "identity.place_of_issue": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            },
+            "person.address": {
+              "exact": true,
+              "accepted": true,
+              "status": "extracted"
+            }
+          },
+          "doc_id": "passport_issue_place_address_text",
+          "note": "text_layer_parser_baseline_not_ocr"
+        }
+      ]
+    },
+    "rapidocr_en": {
+      "strategy": "rapidocr_en",
+      "cold_load_s": 0.9772,
+      "warm_latency_prep_s": 2.8257,
+      "warm_latency_raw_s": 2.6231,
+      "peak_rss_mib": 579.18,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 37.8125,
+      "ocr_image_preprocessed": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 44,
+        "line2_length": 44,
+        "exact_44_each": true,
+        "fillers_preserved": true,
+        "parser_accepted_structural": true,
+        "passport_cd_valid": true,
+        "dob_cd_valid": true,
+        "expiry_cd_valid": true,
+        "composite_cd_valid": true,
+        "failure_classification": "success",
+        "errors": [],
+        "review_reasons": [],
+        "exact_nonnull": "9/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.name": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.date_of_birth": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.gender": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.nationality": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_expiry": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_issue_date": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.place_of_issue": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "ocr_image_raw_bgr": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 44,
+        "line2_length": 44,
+        "exact_44_each": true,
+        "fillers_preserved": true,
+        "parser_accepted_structural": true,
+        "passport_cd_valid": true,
+        "dob_cd_valid": true,
+        "expiry_cd_valid": true,
+        "composite_cd_valid": true,
+        "failure_classification": "success",
+        "errors": [],
+        "review_reasons": [],
+        "exact_nonnull": "9/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.name": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.date_of_birth": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.gender": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.nationality": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_expiry": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_issue_date": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.place_of_issue": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "text_layer_parser_baselines": []
+    },
+    "rapidocr_devanagari": {
+      "strategy": "rapidocr_devanagari",
+      "cold_load_s": 0.8568,
+      "warm_latency_prep_s": 2.871,
+      "warm_latency_raw_s": 2.5033,
+      "peak_rss_mib": 579.55,
+      "peak_vram_mib": 0.0,
+      "cpu_time_s": 37.2188,
+      "ocr_image_preprocessed": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 41,
+        "line2_length": 44,
+        "exact_44_each": false,
+        "fillers_preserved": false,
+        "parser_accepted_structural": false,
+        "passport_cd_valid": null,
+        "dob_cd_valid": null,
+        "expiry_cd_valid": null,
+        "composite_cd_valid": null,
+        "failure_classification": "ocr_substitution_causing_mrz_structural_failure",
+        "errors": [
+          "mrz_invalid_line_length"
+        ],
+        "review_reasons": [
+          "mrz_invalid_line_length"
+        ],
+        "exact_nonnull": "1/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.name": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.date_of_birth": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.gender": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.nationality": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_expiry": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_issue_date": {
+            "exact": false,
+            "accepted": false,
+            "status": "not_found"
+          },
+          "identity.place_of_issue": {
+            "exact": false,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "ocr_image_raw_bgr": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 44,
+        "line2_length": 44,
+        "exact_44_each": true,
+        "fillers_preserved": true,
+        "parser_accepted_structural": true,
+        "passport_cd_valid": true,
+        "dob_cd_valid": true,
+        "expiry_cd_valid": true,
+        "composite_cd_valid": true,
+        "failure_classification": "success",
+        "errors": [],
+        "review_reasons": [
+          "person.name:mrz_visual_conflict"
+        ],
+        "exact_nonnull": "6/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.name": {
+            "exact": false,
+            "accepted": false,
+            "status": "abstained"
+          },
+          "person.date_of_birth": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.gender": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.nationality": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_expiry": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_issue_date": {
+            "exact": false,
+            "accepted": false,
+            "status": "not_found"
+          },
+          "identity.place_of_issue": {
+            "exact": false,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "text_layer_parser_baselines": []
+    },
+    "fallback_tesseract_plus_rapidocr_en": {
+      "strategy": "fallback_tesseract_plus_rapidocr_en",
+      "cold_load_s": 0.9872,
+      "tess_latency_s": 0.4405,
+      "fallback_ocr_latency_s": 2.8037,
+      "total_latency_s": 4.2314,
+      "fallback_triggered": true,
+      "peak_rss_mib": 467.72,
+      "tesseract_stage": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 46,
+        "line2_length": 44,
+        "exact_44_each": false,
+        "fillers_preserved": false,
+        "parser_accepted_structural": false,
+        "passport_cd_valid": null,
+        "dob_cd_valid": null,
+        "expiry_cd_valid": null,
+        "composite_cd_valid": null,
+        "failure_classification": "ocr_substitution_causing_mrz_structural_failure",
+        "errors": [
+          "mrz_invalid_line_length"
+        ],
+        "review_reasons": [
+          "mrz_invalid_line_length"
+        ],
+        "exact_nonnull": "3/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.name": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.date_of_birth": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "person.gender": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.nationality": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_expiry": {
+            "exact": false,
+            "accepted": false,
+            "status": "rejected_checksum"
+          },
+          "identity.passport_issue_date": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.place_of_issue": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      },
+      "rapidocr_fallback_stage": {
+        "mrz_detected": true,
+        "both_lines_detected": true,
+        "line1_length": 44,
+        "line2_length": 44,
+        "exact_44_each": true,
+        "fillers_preserved": true,
+        "parser_accepted_structural": true,
+        "passport_cd_valid": true,
+        "dob_cd_valid": true,
+        "expiry_cd_valid": true,
+        "composite_cd_valid": true,
+        "failure_classification": "success",
+        "errors": [],
+        "review_reasons": [],
+        "exact_nonnull": "9/9",
+        "fields": {
+          "identity.passport_number": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.name": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.date_of_birth": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.gender": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.nationality": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_expiry": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.passport_issue_date": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "identity.place_of_issue": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          },
+          "person.address": {
+            "exact": true,
+            "accepted": true,
+            "status": "extracted"
+          }
+        }
+      }
+    }
+  }
+}

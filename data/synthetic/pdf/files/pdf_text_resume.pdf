@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 531 >>
+stream
+BT
+/F1 13 Tf
+1 0 0 1 54 750 Tm (SYNTHETIC PDF RESUME FIXTURE - NOT A REAL PERSON) Tj
+1 0 0 1 54 726 Tm (Kavya Pdfdemo) Tj
+1 0 0 1 54 702 Tm (Phone: +91 9811223344) Tj
+1 0 0 1 54 678 Tm (Email: kavya.pdf@example.org) Tj
+1 0 0 1 54 654 Tm (12 Lotus Enclave, Jaipur 302001) Tj
+1 0 0 1 54 630 Tm (WORK EXPERIENCE) Tj
+1 0 0 1 54 606 Tm (Lead ML Engineer at Aravalli Data Labs Pvt Ltd \(4 years\)) Tj
+1 0 0 1 54 582 Tm (EDUCATION) Tj
+1 0 0 1 54 558 Tm (M.Tech in Computer Science) Tj
+1 0 0 1 54 534 Tm (Jaipur Synthetic Institute) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+892
+%%EOF

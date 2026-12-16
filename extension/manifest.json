@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Document AI - Private Local Document Extractor",
+  "version": "0.1.0",
+  "description": "Extract Aadhaar, PAN, Resume, Certificate & Passport fields locally via your 127.0.0.1 backend.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Document AI - Private Local Document Extractor"
+  },
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ]
+}

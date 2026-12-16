@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Document AI Extractor</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 1080px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+      line-height: 1.45;
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 0.95rem; }
+    .privacy-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-top: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    input[type="file"] {
+      border: 1px dashed var(--border);
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      background: #f8fafc;
+      max-width: 100%;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      padding: 0.6rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: #0f766e; }
+    button.secondary:hover:not(:disabled) { background: #115e59; }
+    .status-line {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .meta-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      background: #f8fafc;
+    }
+    .meta-label { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    .meta-value { margin-top: 0.2rem; font-weight: 700; font-size: 0.98rem; }
+    .alert {
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+    }
+    .alert-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-extracted { background: #dcfce7; color: #166534; }
+    .b-uncertain { background: #fef3c7; color: #92400e; }
+    .b-missing { background: #e2e8f0; color: #334155; }
+    .b-invalid { background: #fee2e2; color: #991b1b; }
+    .b-edited { background: #dbeafe; color: #1e40af; margin-left: 0.35rem; }
+    .b-doc { background: #e0e7ff; color: #3730a3; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-size: 0.92rem; }
+    th { font-size: 0.82rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    .field-key { display: block; font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+    input.field-input {
+      width: 100%;
+      min-width: 180px;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input.field-input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+    input.field-input.edited { border-color: #2563eb; background: #eff6ff; }
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      margin-top: 0.6rem;
+    }
+    .note { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Document AI — Local Privacy-First Extractor</h1>
+  <p class="subtitle">Extract structured fields locally from <strong>Aadhaar</strong>, <strong>PAN</strong>, or <strong>Resume</strong> images (PNG, JPG, JPEG).</p>
+
+  <div class="privacy-bar">
+    <strong>Local Privacy Mode:</strong> Runs strictly on <code>127.0.0.1</code> using local Tesseract OCR and local CPU inference (GLiNER loads lazily only for Resumes). No external API calls, no document logging, and no retained uploaded files.
+  </div>
+
+  <div class="card">
+    <form id="uploadForm">
+      <div class="upload-row" style="margin-bottom:0.65rem;">
+        <label for="apiTokenInput" style="font-weight:600; font-size:0.9rem;">Local API Token:</label>
+        <input type="password" id="apiTokenInput" placeholder="Enter LOCAL_API_TOKEN" style="flex:1; min-width:220px; padding:0.42rem 0.6rem; border:1px solid var(--border); border-radius:6px;" autocomplete="off" required />
+      </div>
+      <div class="upload-row">
+        <input type="file" id="fileInput" name="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required />
+        <button type="submit" id="submitBtn">Process Document</button>
+      </div>
+      <div class="status-line">
+        <span id="selectedFileLabel">No file selected (PNG, JPG, JPEG; max 10 MB)</span>
+        <span id="processingStatus">Status: Idle</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" id="errorCard" style="display:none;">
+    <div class="alert alert-err" id="errorMessage"></div>
+  </div>
+
+  <div class="card" id="resultsCard" style="display:none;">
+    <div id="glinerAlert" class="alert alert-err" style="display:none;"></div>
+    <div id="reviewAlert" class="alert alert-warn" style="display:none;"></div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Detected Document Type</div>
+        <div class="meta-value" id="metaDocType">—</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Extraction Method</div>
+        <div class="meta-value" id="metaMethod">—</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Validation / Pipeline Status</div>
+        <div class="meta-value" id="metaStatus">—</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Manual Review Status</div>
+        <div class="meta-value" id="metaReview">—</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><strong>Field Status Key:</strong></span>
+      <span><span class="badge b-extracted">Extracted</span> Present &amp; format-checked</span>
+      <span><span class="badge b-uncertain">Uncertain</span> Low score / fallback — review</span>
+      <span><span class="badge b-missing">Missing</span> Not detected</span>
+      <span><span class="badge b-invalid">Invalid</span> Failed checksum or format</span>
+    </div>
+    <p class="note">Confidence scores are heuristic indicators only and <strong>do not guarantee correctness</strong>. Edit any incorrect or missing value directly below before exporting JSON.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Extracted Value (Editable)</th>
+          <th>Field Status</th>
+          <th>Validation &amp; Review Indicator</th>
+          <th>Score (Non-Guarantee)</th>
+        </tr>
+      </thead>
+      <tbody id="fieldsBody"></tbody>
+    </table>
+
+    <div class="actions-bar">
+      <span class="note" id="editSummary">No manual edits made yet.</span>
+      <button type="button" class="secondary" id="downloadJsonBtn">Download JSON</button>
+    </div>
+
+    <details style="margin-top:0.9rem;">
+      <summary>Preview Export JSON (Includes Edited Values)</summary>
+      <pre id="exportPreview"></pre>
+    </details>
+  </div>
+
+  <script>
+    const ALLOWED_EXTS = [".png", ".jpg", ".jpeg"];
+    const MAX_CLIENT_BYTES = 10 * 1024 * 1024;
+
+    const form = document.getElementById("uploadForm");
+    const fileInput = document.getElementById("fileInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const selectedFileLabel = document.getElementById("selectedFileLabel");
+    const processingStatus = document.getElementById("processingStatus");
+    const errorCard = document.getElementById("errorCard");
+    const errorMessage = document.getElementById("errorMessage");
+    const resultsCard = document.getElementById("resultsCard");
+    const glinerAlert = document.getElementById("glinerAlert");
+    const reviewAlert = document.getElementById("reviewAlert");
+    const metaDocType = document.getElementById("metaDocType");
+    const metaMethod = document.getElementById("metaMethod");
+    const metaStatus = document.getElementById("metaStatus");
+    const metaReview = document.getElementById("metaReview");
+    const fieldsBody = document.getElementById("fieldsBody");
+    const editSummary = document.getElementById("editSummary");
+    const downloadJsonBtn = document.getElementById("downloadJsonBtn");
+    const exportPreview = document.getElementById("exportPreview");
+
+    let latestResponse = null;
+    const editedValues = {};
+
+    function makeBadge(text, cls) {
+      const span = document.createElement("span");
+      span.className = "badge " + cls;
+      span.textContent = text;
+      return span;
+    }
+
+    function statusClass(fieldStatus) {
+      if (fieldStatus === "extracted") return "b-extracted";
+      if (fieldStatus === "uncertain") return "b-uncertain";
+      if (fieldStatus === "invalid") return "b-invalid";
+      return "b-missing";
+    }
+
+    function statusLabel(fieldStatus) {
+      if (fieldStatus === "extracted") return "Extracted";
+      if (fieldStatus === "uncertain") return "Uncertain";
+      if (fieldStatus === "invalid") return "Invalid";
+      return "Missing";
+    }
+
+    function buildExportPayload() {
+      if (!latestResponse) return null;
+      const fieldsOut = {};
+      const valuesOut = {};
+      let editCount = 0;
+
+      for (const [key, fld] of Object.entries(latestResponse.fields || {})) {
+        const orig = fld.value === null || fld.value === undefined ? "" : String(fld.value);
+        const curRaw = Object.prototype.hasOwnProperty.call(editedValues, key) ? editedValues[key] : orig;
+        const curVal = curRaw.trim() === "" ? null : curRaw;
+        const origNorm = orig.trim() === "" ? null : orig;
+        const wasEdited = curVal !== origNorm;
+        if (wasEdited) editCount += 1;
+
+        fieldsOut[key] = {
+          label: fld.label,
+          value: curVal,
+          original_value: origNorm,
+          edited: wasEdited,
+          field_status: fld.field_status,
+          validation_status: wasEdited ? "user_corrected" : fld.validation_status,
+          original_validation_status: fld.validation_status,
+          manual_review_required: wasEdited ? false : fld.manual_review_required,
+          confidence: fld.confidence,
+          confidence_scale: fld.confidence_scale,
+          verhoeff_valid: fld.verhoeff_valid,
+          reason: fld.reason,
+        };
+        valuesOut[key] = curVal;
+      }
+
+      editSummary.textContent = editCount > 0
+        ? editCount + " field(s) edited by user (export reflects corrected values)."
+        : "No manual edits made yet.";
+
+      return {
+        filename: latestResponse.filename,
+        document_type: latestResponse.document_type,
+        extraction_method: latestResponse.extraction_method,
+        validation_status: {
+          pipeline_status: latestResponse.status,
+          gliner_status: latestResponse.gliner_status,
+          gliner_error: latestResponse.gliner_error,
+          user_edited_field_count: editCount,
+        },
+        manual_review_status: {
+          needs_manual_review: latestResponse.needs_manual_review,
+          review_reasons: latestResponse.review_reasons || [],
+          reviewed_or_edited_by_user: editCount > 0,
+        },
+        fields: fieldsOut,
+        extracted_values: valuesOut,
+      };
+    }
+
+    function refreshPreview() {
+      const payload = buildExportPayload();
+      exportPreview.textContent = payload ? JSON.stringify(payload, null, 2) : "";
+    }
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) {
+        selectedFileLabel.textContent = "No file selected (PNG, JPG, JPEG; max 10 MB)";
+        return;
+      }
+      const kb = (file.size / 1024).toFixed(1);
+      selectedFileLabel.textContent = "Selected: " + file.name + " (" + kb + " KB)";
+      processingStatus.textContent = "Status: Ready to process";
+      errorCard.style.display = "none";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const lowName = file.name.toLowerCase();
+      if (!ALLOWED_EXTS.some((ext) => lowName.endsWith(ext))) {
+        errorCard.style.display = "block";
+        errorMessage.textContent = "Unsupported format. Please select a PNG, JPG, or JPEG image.";
+        processingStatus.textContent = "Status: Rejected unsupported file";
+        return;
+      }
+      if (file.size === 0 || file.size > MAX_CLIENT_BYTES) {
+        errorCard.style.display = "block";
+        errorMessage.textContent = file.size === 0
+          ? "Selected file is empty."
+          : "File exceeds 10 MB size limit.";
+        processingStatus.textContent = "Status: Rejected file size";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      errorCard.style.display = "none";
+      resultsCard.style.display = "none";
+      processingStatus.textContent = "Status: Running local OCR & extraction...";
+      latestResponse = null;
+      for (const k of Object.keys(editedValues)) delete editedValues[k];
+
+      try {
+        const body = new FormData();
+        body.append("file", file);
+        const tokenInput = document.getElementById("apiTokenInput");
+        const token = tokenInput ? tokenInput.value.trim() : "";
+        const headers = token ? { "X-Local-Token": token } : {};
+        const res = await fetch("/extract-document", { method: "POST", body, headers });
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorCard.style.display = "block";
+          errorMessage.textContent = "Error " + res.status + ": " + (data.detail || "Extraction failed");
+          processingStatus.textContent = "Status: Failed (" + res.status + ")";
+          return;
+        }
+
+        latestResponse = data;
+        resultsCard.style.display = "block";
+        processingStatus.textContent = "Status: Completed (" + data.document_type.toUpperCase() + ")";
+
+        metaDocType.innerHTML = "";
+        metaDocType.appendChild(makeBadge(data.document_type.toUpperCase(), "b-doc"));
+        metaMethod.textContent = data.extraction_method;
+        metaStatus.textContent = data.status;
+
+        metaReview.innerHTML = "";
+        metaReview.appendChild(
+          makeBadge(
+            data.needs_manual_review ? "Manual Review Required" : "No Review Flags",
+            data.needs_manual_review ? "b-uncertain" : "b-extracted"
+          )
+        );
+
+        if (data.gliner_status === "unavailable") {
+          glinerAlert.style.display = "block";
+          glinerAlert.textContent =
+            "GLiNER Semantic Extractor Unavailable: " +
+            (data.gliner_error || "Semantic model could not be loaded locally.") +
+            " Only basic deterministic fallback fields are shown; please fill missing resume fields manually.";
+        } else {
+          glinerAlert.style.display = "none";
+        }
+
+        if (data.needs_manual_review) {
+          reviewAlert.style.display = "block";
+          const reasons = (data.review_reasons || []).join(", ");
+          reviewAlert.textContent =
+            "Manual Review Indicator: Verify highlighted or missing fields." +
+            (reasons ? " Reasons: " + reasons : "");
+        } else {
+          reviewAlert.style.display = "none";
+        }
+
+        fieldsBody.innerHTML = "";
+        const entries = Object.entries(data.fields || {});
+        if (entries.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.textContent = "No document fields could be extracted (" + (data.error || data.status) + ").";
+          tr.appendChild(td);
+          fieldsBody.appendChild(tr);
+        }
+
+        for (const [key, fld] of entries) {
+          const tr = document.createElement("tr");
+
+          const tdName = document.createElement("td");
+          const labelSpan = document.createElement("strong");
+          labelSpan.textContent = fld.label || key;
+          const keySpan = document.createElement("span");
+          keySpan.className = "field-key";
+          keySpan.textContent = key;
+          tdName.append(labelSpan, keySpan);
+
+          const tdInput = document.createElement("td");
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "field-input";
+          input.dataset.field = key;
+          const origVal = fld.value === null || fld.value === undefined ? "" : String(fld.value);
+          input.value = origVal;
+          input.placeholder = fld.field_status === "missing" ? "Missing - type value if present" : "";
+          const editedTag = makeBadge("Edited", "b-edited");
+          editedTag.style.display = "none";
+
+          input.addEventListener("input", () => {
+            editedValues[key] = input.value;
+            const changed = input.value.trim() !== origVal.trim();
+            input.classList.toggle("edited", changed);
+            editedTag.style.display = changed ? "inline-block" : "none";
+            refreshPreview();
+          });
+          tdInput.append(input, editedTag);
+
+          const tdStatus = document.createElement("td");
+          tdStatus.appendChild(makeBadge(statusLabel(fld.field_status), statusClass(fld.field_status)));
+
+          const tdValidation = document.createElement("td");
+          const valBadgeCls =
+            fld.field_status === "invalid"
+              ? "b-invalid"
+              : (fld.manual_review_required ? "b-uncertain" : "b-extracted");
+          tdValidation.appendChild(makeBadge(fld.validation_status, valBadgeCls));
+          if (fld.verhoeff_valid === true) {
+            tdValidation.appendChild(document.createTextNode(" "));
+            tdValidation.appendChild(makeBadge("Verhoeff Valid", "b-extracted"));
+          } else if (fld.verhoeff_valid === false) {
+            tdValidation.appendChild(document.createTextNode(" "));
+            tdValidation.appendChild(makeBadge("Verhoeff Invalid", "b-invalid"));
+          }
+          if (fld.manual_review_required) {
+            const rev = document.createElement("div");
+            rev.className = "note";
+            rev.textContent = "Review required" + (fld.reason ? " (" + fld.reason + ")" : "");
+            tdValidation.appendChild(rev);
+          }
+
+          const tdScore = document.createElement("td");
+          tdScore.className = "note";
+          tdScore.textContent = fld.confidence_note || "N/A";
+
+          tr.append(tdName, tdInput, tdStatus, tdValidation, tdScore);
+          fieldsBody.appendChild(tr);
+        }
+
+        refreshPreview();
+      } catch (err) {
+        errorCard.style.display = "block";
+        errorMessage.textContent = "Request error: " + err;
+        processingStatus.textContent = "Status: Network / local request error";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    downloadJsonBtn.addEventListener("click", () => {
+      const payload = buildExportPayload();
+      if (!payload) return;
+      const jsonText = JSON.stringify(payload, null, 2);
+      exportPreview.textContent = jsonText;
+      const blob = new Blob([jsonText], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const base = (payload.filename || "document").replace(/\.[^.]+$/, "");
+      a.href = url;
+      a.download = base + "_extracted.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

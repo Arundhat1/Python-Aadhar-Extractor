@@ -76,6 +76,83 @@ def _crop_bbox(img: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
     return img[sy:ey, sx:ex]
 
 
+def _collect_line_text_candidates(lines: list[OcrLine]) -> list[tuple[int, str, AadhaarCandidate]]:
+    """Collect text-line Aadhaar candidates without image cropping, respecting VID exclusions."""
+    found: list[tuple[int, str, AadhaarCandidate]] = []
+    for idx, line in enumerate(lines):
+        if _VID_HINT_RE.search(line.text):
+            continue
+        line_digits_only = re.sub(r"\D", "", line.text)
+        m_grouped = _GROUPED_12_RE.search(line.text)
+        if not m_grouped and len(line_digits_only) < 11:
+            continue
+        direct_raw = m_grouped.group(1) if m_grouped else line_digits_only
+        direct_cand = _evaluate_candidate(re.sub(r"\D", "", direct_raw), line.mean_conf, idx)
+        if direct_cand is not None:
+            found.append((idx, line.text, direct_cand))
+    return found
+
+
+def _select_best_aadhaar_candidate(
+    candidates: list[AadhaarCandidate],
+    config: AppConfig,
+    *,
+    skip_confidence_check: bool = False,
+) -> FieldExtraction:
+    if not candidates:
+        return FieldExtraction(
+            value=None,
+            confidence=0.0,
+            status="not_found",
+            reason="no_aadhaar_candidate",
+            verhoeff_valid=None,
+        )
+
+    best = max(candidates, key=lambda c: (c.verhoeff_valid, len(c.digits) == 12, c.confidence))
+
+    if not skip_confidence_check and best.confidence < config.min_aadhaar_confidence:
+        return FieldExtraction(
+            value=None,
+            confidence=best.confidence,
+            status="abstained",
+            reason="low_ocr_confidence",
+            line_index=best.line_index,
+            verhoeff_valid=best.verhoeff_valid,
+        )
+
+    if not best.verhoeff_valid and not config.allow_unverified_aadhaar:
+        return FieldExtraction(
+            value=None,
+            confidence=best.confidence,
+            status="rejected_checksum",
+            reason=best.reason,
+            line_index=best.line_index,
+            verhoeff_valid=False,
+        )
+
+    return FieldExtraction(
+        value=best.digits,
+        confidence=best.confidence,
+        status="extracted",
+        reason=best.reason,
+        line_index=best.line_index,
+        verhoeff_valid=best.verhoeff_valid,
+    )
+
+
+def extract_aadhaar_from_lines(
+    lines: list[OcrLine],
+    config: AppConfig = DEFAULT_CONFIG,
+) -> FieldExtraction:
+    """Extract and Verhoeff-validate Aadhaar from embedded text lines without image crop OCR."""
+    candidates = [cand for _, _, cand in _collect_line_text_candidates(lines)]
+    return _select_best_aadhaar_candidate(
+        candidates,
+        config=config,
+        skip_confidence_check=True,
+    )
+
+
 def extract_aadhaar(
     preprocessed_gray: np.ndarray,
     lines: list[OcrLine],
@@ -123,42 +200,4 @@ def extract_aadhaar(
                     if fb_cand.verhoeff_valid:
                         break
 
-    if not candidates:
-        return FieldExtraction(
-            value=None,
-            confidence=0.0,
-            status="not_found",
-            reason="no_aadhaar_candidate",
-            verhoeff_valid=None,
-        )
-
-    best = max(candidates, key=lambda c: (c.verhoeff_valid, len(c.digits) == 12, c.confidence))
-
-    if best.confidence < config.min_aadhaar_confidence:
-        return FieldExtraction(
-            value=None,
-            confidence=best.confidence,
-            status="abstained",
-            reason="low_ocr_confidence",
-            line_index=best.line_index,
-            verhoeff_valid=best.verhoeff_valid,
-        )
-
-    if not best.verhoeff_valid and not config.allow_unverified_aadhaar:
-        return FieldExtraction(
-            value=None,
-            confidence=best.confidence,
-            status="rejected_checksum",
-            reason=best.reason,
-            line_index=best.line_index,
-            verhoeff_valid=False,
-        )
-
-    return FieldExtraction(
-        value=best.digits,
-        confidence=best.confidence,
-        status="extracted",
-        reason=best.reason,
-        line_index=best.line_index,
-        verhoeff_valid=best.verhoeff_valid,
-    )
+    return _select_best_aadhaar_candidate(candidates, config=config)

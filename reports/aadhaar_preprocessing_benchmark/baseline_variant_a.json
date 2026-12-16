@@ -1,0 +1,3366 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "command": "python -m src.ocr.preprocessing_benchmark --variant A --json-name baseline_variant_a.json --md-name baseline_variant_a.md"
+  },
+  "variants": [
+    {
+      "variant": "A",
+      "description": "Existing production preprocessing (conditional upscale, deskew, denoise, CLAHE)",
+      "peak_process_ram_mb": 75.04,
+      "peak_tracemalloc_mb": 24.11,
+      "real_8": {
+        "documents": 8,
+        "extractable_documents": 8,
+        "guardrail_documents": 0,
+        "all_4_exact_count": 2,
+        "all_4_exact_rate": 0.25,
+        "guardrail_safe_aadhaar_count": 0,
+        "guardrail_safe_aadhaar_rate": null,
+        "manual_review_count": 8,
+        "manual_review_rate": 1.0,
+        "field_abstention_rate": 0.2812,
+        "fields": {
+          "name": {
+            "target_count": 8,
+            "predicted": 6,
+            "correct": 3,
+            "incorrect": 3,
+            "false_positives": 3,
+            "missing": 2,
+            "exact_accuracy": 0.375,
+            "precision": 0.5,
+            "recall": 0.375,
+            "coverage": 0.75,
+            "status_counts": {
+              "extracted": 6,
+              "abstained": 1,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "dob": {
+            "target_count": 8,
+            "predicted": 5,
+            "correct": 4,
+            "incorrect": 1,
+            "false_positives": 1,
+            "missing": 3,
+            "exact_accuracy": 0.5,
+            "precision": 0.8,
+            "recall": 0.5,
+            "coverage": 0.625,
+            "status_counts": {
+              "extracted": 5,
+              "abstained": 0,
+              "not_found": 3,
+              "rejected_checksum": 0
+            }
+          },
+          "gender": {
+            "target_count": 8,
+            "predicted": 7,
+            "correct": 7,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 1,
+            "exact_accuracy": 0.875,
+            "precision": 1.0,
+            "recall": 0.875,
+            "coverage": 0.875,
+            "status_counts": {
+              "extracted": 7,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "aadhaar": {
+            "target_count": 8,
+            "predicted": 5,
+            "correct": 4,
+            "incorrect": 1,
+            "false_positives": 1,
+            "missing": 3,
+            "exact_accuracy": 0.5,
+            "precision": 0.8,
+            "recall": 0.5,
+            "coverage": 0.625,
+            "status_counts": {
+              "extracted": 5,
+              "abstained": 1,
+              "not_found": 1,
+              "rejected_checksum": 1
+            }
+          }
+        },
+        "performance": {
+          "total_latency_sec": 11.9047,
+          "avg_latency_sec": 1.4881,
+          "median_latency_sec": 1.3224,
+          "p95_latency_sec": 2.4055
+        },
+        "per_document": [
+          {
+            "doc_id": "real_01",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "dob:low_confidence"
+            ],
+            "latency_sec": 1.1671,
+            "quality": {
+              "width": 1019,
+              "height": 650,
+              "laplacian_variance": 87.06,
+              "mean_brightness": 155.25,
+              "contrast_std": 41.18,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 59.71,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 70.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "real_02",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "dob:low_confidence",
+              "gender:low_confidence"
+            ],
+            "latency_sec": 1.3853,
+            "quality": {
+              "width": 1033,
+              "height": 650,
+              "laplacian_variance": 145.33,
+              "mean_brightness": 197.32,
+              "contrast_std": 41.41,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 74.75,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 50.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 48.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 77.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "real_03",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "low_image_sharpness",
+              "name:not_found",
+              "dob:not_found",
+              "gender:low_confidence",
+              "aadhaar:rejected_checksum",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 2.4055,
+            "quality": {
+              "width": 1128,
+              "height": 610,
+              "laplacian_variance": 21.42,
+              "mean_brightness": 178.01,
+              "contrast_std": 41.14,
+              "skew_angle_deg": 0.93
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_name_match"
+              },
+              "dob": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_dob_match"
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 43.25,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "rejected_checksum",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 56.0,
+                "verhoeff_valid": false,
+                "reason": "verhoeff_checksum_failed"
+              }
+            }
+          },
+          {
+            "doc_id": "real_04",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "name:low_confidence",
+              "dob:low_confidence",
+              "gender:low_confidence",
+              "aadhaar:abstained"
+            ],
+            "latency_sec": 1.2596,
+            "quality": {
+              "width": 976,
+              "height": 650,
+              "laplacian_variance": 175.65,
+              "mean_brightness": 196.23,
+              "contrast_std": 66.57,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 54.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 64.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 57.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "abstained",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": true,
+                "reason": "low_ocr_confidence"
+              }
+            }
+          },
+          {
+            "doc_id": "real_05",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "name:low_confidence",
+              "dob:not_found",
+              "gender:low_confidence"
+            ],
+            "latency_sec": 1.1612,
+            "quality": {
+              "width": 1077,
+              "height": 650,
+              "laplacian_variance": 357.63,
+              "mean_brightness": 185.07,
+              "contrast_std": 54.49,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 42.4,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_dob_match"
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 58.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 77.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "real_06",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "dob:low_confidence"
+            ],
+            "latency_sec": 1.033,
+            "quality": {
+              "width": 873,
+              "height": 650,
+              "laplacian_variance": 706.33,
+              "mean_brightness": 220.93,
+              "contrast_std": 69.92,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 43.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 73.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "real_07",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "name:abstained",
+              "dob:not_found",
+              "aadhaar:not_found"
+            ],
+            "latency_sec": 1.8299,
+            "quality": {
+              "width": 720,
+              "height": 1075,
+              "laplacian_variance": 1836.58,
+              "mean_brightness": 231.6,
+              "contrast_std": 57.71,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "abstained",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 14.0,
+                "verhoeff_valid": null,
+                "reason": "low_ocr_confidence"
+              },
+              "dob": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_dob_match"
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_aadhaar_candidate"
+              }
+            }
+          },
+          {
+            "doc_id": "real_08",
+            "category": "real_anonymized",
+            "scenario": "existing_8_card_sample",
+            "is_extractable": true,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "gender:not_found"
+            ],
+            "latency_sec": 1.6631,
+            "quality": {
+              "width": 984,
+              "height": 650,
+              "laplacian_variance": 365.05,
+              "mean_brightness": 174.97,
+              "contrast_std": 56.6,
+              "skew_angle_deg": 1.95
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 84.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_gender_match"
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          }
+        ]
+      },
+      "synthetic_all_22": {
+        "documents": 22,
+        "extractable_documents": 16,
+        "guardrail_documents": 6,
+        "all_4_exact_count": 16,
+        "all_4_exact_rate": 1.0,
+        "guardrail_safe_aadhaar_count": 6,
+        "guardrail_safe_aadhaar_rate": 1.0,
+        "manual_review_count": 7,
+        "manual_review_rate": 0.3182,
+        "field_abstention_rate": 0.1023,
+        "fields": {
+          "name": {
+            "target_count": 16,
+            "predicted": 21,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": 1.0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 0.9545,
+            "status_counts": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "dob": {
+            "target_count": 16,
+            "predicted": 21,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": 1.0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 0.9545,
+            "status_counts": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "gender": {
+            "target_count": 16,
+            "predicted": 21,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": 1.0,
+            "precision": 0.7619,
+            "recall": 1.0,
+            "coverage": 0.9545,
+            "status_counts": {
+              "extracted": 21,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "aadhaar": {
+            "target_count": 16,
+            "predicted": 16,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 6,
+            "exact_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 0.7273,
+            "status_counts": {
+              "extracted": 16,
+              "abstained": 1,
+              "not_found": 3,
+              "rejected_checksum": 2
+            }
+          }
+        },
+        "performance": {
+          "total_latency_sec": 17.7877,
+          "avg_latency_sec": 0.8085,
+          "median_latency_sec": 0.7232,
+          "p95_latency_sec": 1.2464
+        },
+        "per_document": [
+          {
+            "doc_id": "synth_001",
+            "category": "clean",
+            "scenario": "clean_male_baseline",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.9044,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1398.42,
+              "mean_brightness": 227.6,
+              "contrast_std": 51.35,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_002",
+            "category": "clean",
+            "scenario": "clean_female_baseline",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.948,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1432.09,
+              "mean_brightness": 227.31,
+              "contrast_std": 51.82,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_003",
+            "category": "gender_edge_case",
+            "scenario": "female_case_and_separator",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.9002,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1466.87,
+              "mean_brightness": 227.13,
+              "contrast_std": 52.05,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.75,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_004",
+            "category": "date_format",
+            "scenario": "dob_hyphenated",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.8094,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1421.88,
+              "mean_brightness": 227.27,
+              "contrast_std": 51.89,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_005",
+            "category": "date_format",
+            "scenario": "dob_year_only",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6965,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1415.69,
+              "mean_brightness": 227.41,
+              "contrast_std": 51.64,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.2,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_006",
+            "category": "date_format",
+            "scenario": "dob_with_issue_date",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.725,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1496.46,
+              "mean_brightness": 226.94,
+              "contrast_std": 52.25,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.6,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_007",
+            "category": "name_edge_case",
+            "scenario": "single_word_name",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6049,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1375.16,
+              "mean_brightness": 227.8,
+              "contrast_std": 51.03,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 90.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_008",
+            "category": "name_edge_case",
+            "scenario": "name_with_guardian_and_header",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6388,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1569.78,
+              "mean_brightness": 226.28,
+              "contrast_std": 53.24,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 81.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_009",
+            "category": "tilted",
+            "scenario": "tilted_pos_8deg",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6404,
+            "quality": {
+              "width": 1010,
+              "height": 778,
+              "laplacian_variance": 1248.12,
+              "mean_brightness": 232.57,
+              "contrast_std": 40.8,
+              "skew_angle_deg": -7.98
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_010",
+            "category": "tilted",
+            "scenario": "tilted_neg_12deg",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6365,
+            "quality": {
+              "width": 1080,
+              "height": 890,
+              "laplacian_variance": 1039.75,
+              "mean_brightness": 234.07,
+              "contrast_std": 37.28,
+              "skew_angle_deg": 11.97
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_011",
+            "category": "tilted",
+            "scenario": "tilted_and_downscaled",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6246,
+            "quality": {
+              "width": 1005,
+              "height": 744,
+              "laplacian_variance": 313.5,
+              "mean_brightness": 231.45,
+              "contrast_std": 40.28,
+              "skew_angle_deg": 5.99
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_012",
+            "category": "noisy",
+            "scenario": "gaussian_noise",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:low_confidence"
+            ],
+            "latency_sec": 0.9533,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 2722.55,
+              "mean_brightness": 220.31,
+              "contrast_std": 50.56,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 75.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 59.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_013",
+            "category": "noisy",
+            "scenario": "salt_pepper_noise",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.7214,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 9039.37,
+              "mean_brightness": 222.84,
+              "contrast_std": 57.05,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 77.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 89.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_014",
+            "category": "noisy",
+            "scenario": "uneven_lighting_low_contrast",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6953,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 588.42,
+              "mean_brightness": 162.64,
+              "contrast_std": 49.75,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_015",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_severe_blur",
+            "is_extractable": false,
+            "doc_status": "abstained",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "no_ocr_text_detected"
+            ],
+            "latency_sec": 0.5177,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 0.95,
+              "mean_brightness": 227.54,
+              "contrast_std": 31.84,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "dob": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "gender": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_016",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_occluded_digits",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:not_found"
+            ],
+            "latency_sec": 0.9651,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1408.0,
+              "mean_brightness": 225.18,
+              "contrast_std": 55.51,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 79.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_aadhaar_candidate"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_017",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_single_digit",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:rejected_checksum",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.1757,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1445.32,
+              "mean_brightness": 227.2,
+              "contrast_std": 51.98,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 89.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "rejected_checksum",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": false,
+                "reason": "verhoeff_checksum_failed"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_018",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_transposition",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:rejected_checksum",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.2464,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1414.39,
+              "mean_brightness": 227.4,
+              "contrast_std": 51.67,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 76.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "rejected_checksum",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 95.33,
+                "verhoeff_valid": false,
+                "reason": "verhoeff_checksum_failed"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_019",
+            "category": "invalid_identifier",
+            "scenario": "invalid_length_11_digits",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:abstained",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.2964,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1399.75,
+              "mean_brightness": 227.64,
+              "contrast_std": 51.27,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 87.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 92.67,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "abstained",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": false,
+                "reason": "low_ocr_confidence"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_020",
+            "category": "invalid_identifier",
+            "scenario": "invalid_masked_identifier",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:not_found"
+            ],
+            "latency_sec": 0.8543,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1438.79,
+              "mean_brightness": 227.38,
+              "contrast_std": 51.74,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 90.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_aadhaar_candidate"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_021",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_clean",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.5449,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1452.24,
+              "mean_brightness": 227.11,
+              "contrast_std": 52.15,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 89.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_022",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_noisy_tilted",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6885,
+            "quality": {
+              "width": 953,
+              "height": 690,
+              "laplacian_variance": 1912.42,
+              "mean_brightness": 228.71,
+              "contrast_std": 44.39,
+              "skew_angle_deg": -4.99
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          }
+        ]
+      },
+      "synthetic_extractable_16": {
+        "documents": 16,
+        "extractable_documents": 16,
+        "guardrail_documents": 0,
+        "all_4_exact_count": 16,
+        "all_4_exact_rate": 1.0,
+        "guardrail_safe_aadhaar_count": 0,
+        "guardrail_safe_aadhaar_rate": null,
+        "manual_review_count": 1,
+        "manual_review_rate": 0.0625,
+        "field_abstention_rate": 0.0,
+        "fields": {
+          "name": {
+            "target_count": 16,
+            "predicted": 16,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 0,
+            "exact_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0,
+            "status_counts": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            }
+          },
+          "dob": {
+            "target_count": 16,
+            "predicted": 16,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 0,
+            "exact_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0,
+            "status_counts": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            }
+          },
+          "gender": {
+            "target_count": 16,
+            "predicted": 16,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 0,
+            "exact_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0,
+            "status_counts": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            }
+          },
+          "aadhaar": {
+            "target_count": 16,
+            "predicted": 16,
+            "correct": 16,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 0,
+            "exact_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "coverage": 1.0,
+            "status_counts": {
+              "extracted": 16,
+              "abstained": 0,
+              "not_found": 0,
+              "rejected_checksum": 0
+            }
+          }
+        },
+        "performance": {
+          "total_latency_sec": 11.7321,
+          "avg_latency_sec": 0.7333,
+          "median_latency_sec": 0.6959,
+          "p95_latency_sec": 0.948
+        },
+        "per_document": [
+          {
+            "doc_id": "synth_001",
+            "category": "clean",
+            "scenario": "clean_male_baseline",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.9044,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1398.42,
+              "mean_brightness": 227.6,
+              "contrast_std": 51.35,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_002",
+            "category": "clean",
+            "scenario": "clean_female_baseline",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.948,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1432.09,
+              "mean_brightness": 227.31,
+              "contrast_std": 51.82,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_003",
+            "category": "gender_edge_case",
+            "scenario": "female_case_and_separator",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.9002,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1466.87,
+              "mean_brightness": 227.13,
+              "contrast_std": 52.05,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.75,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_004",
+            "category": "date_format",
+            "scenario": "dob_hyphenated",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.8094,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1421.88,
+              "mean_brightness": 227.27,
+              "contrast_std": 51.89,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_005",
+            "category": "date_format",
+            "scenario": "dob_year_only",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6965,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1415.69,
+              "mean_brightness": 227.41,
+              "contrast_std": 51.64,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.2,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_006",
+            "category": "date_format",
+            "scenario": "dob_with_issue_date",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.725,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1496.46,
+              "mean_brightness": 226.94,
+              "contrast_std": 52.25,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 93.6,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_007",
+            "category": "name_edge_case",
+            "scenario": "single_word_name",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6049,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1375.16,
+              "mean_brightness": 227.8,
+              "contrast_std": 51.03,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 90.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_008",
+            "category": "name_edge_case",
+            "scenario": "name_with_guardian_and_header",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6388,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1569.78,
+              "mean_brightness": 226.28,
+              "contrast_std": 53.24,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.67,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 81.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_009",
+            "category": "tilted",
+            "scenario": "tilted_pos_8deg",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6404,
+            "quality": {
+              "width": 1010,
+              "height": 778,
+              "laplacian_variance": 1248.12,
+              "mean_brightness": 232.57,
+              "contrast_std": 40.8,
+              "skew_angle_deg": -7.98
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_010",
+            "category": "tilted",
+            "scenario": "tilted_neg_12deg",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6365,
+            "quality": {
+              "width": 1080,
+              "height": 890,
+              "laplacian_variance": 1039.75,
+              "mean_brightness": 234.07,
+              "contrast_std": 37.28,
+              "skew_angle_deg": 11.97
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 94.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_011",
+            "category": "tilted",
+            "scenario": "tilted_and_downscaled",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6246,
+            "quality": {
+              "width": 1005,
+              "height": 744,
+              "laplacian_variance": 313.5,
+              "mean_brightness": 231.45,
+              "contrast_std": 40.28,
+              "skew_angle_deg": 5.99
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_012",
+            "category": "noisy",
+            "scenario": "gaussian_noise",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:low_confidence"
+            ],
+            "latency_sec": 0.9533,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 2722.55,
+              "mean_brightness": 220.31,
+              "contrast_std": 50.56,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 75.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 59.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_013",
+            "category": "noisy",
+            "scenario": "salt_pepper_noise",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.7214,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 9039.37,
+              "mean_brightness": 222.84,
+              "contrast_std": 57.05,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 77.33,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 89.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_014",
+            "category": "noisy",
+            "scenario": "uneven_lighting_low_contrast",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6953,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 588.42,
+              "mean_brightness": 162.64,
+              "contrast_std": 49.75,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_021",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_clean",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.5449,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1452.24,
+              "mean_brightness": 227.11,
+              "contrast_std": 52.15,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 92.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 89.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_022",
+            "category": "duplicate_entity",
+            "scenario": "duplicate_entity_noisy_tilted",
+            "is_extractable": true,
+            "doc_status": "success",
+            "needs_manual_review": false,
+            "review_reason_codes": [],
+            "latency_sec": 0.6885,
+            "quality": {
+              "width": 953,
+              "height": 690,
+              "laplacian_variance": 1912.42,
+              "mean_brightness": 228.71,
+              "contrast_std": 44.39,
+              "skew_angle_deg": -4.99
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": true,
+                "confidence": 95.33,
+                "verhoeff_valid": true,
+                "reason": "valid"
+              }
+            }
+          }
+        ]
+      },
+      "synthetic_guardrail_6": {
+        "documents": 6,
+        "extractable_documents": 0,
+        "guardrail_documents": 6,
+        "all_4_exact_count": 0,
+        "all_4_exact_rate": null,
+        "guardrail_safe_aadhaar_count": 6,
+        "guardrail_safe_aadhaar_rate": 1.0,
+        "manual_review_count": 6,
+        "manual_review_rate": 1.0,
+        "field_abstention_rate": 0.375,
+        "fields": {
+          "name": {
+            "target_count": 0,
+            "predicted": 5,
+            "correct": 0,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": null,
+            "precision": 0.0,
+            "recall": null,
+            "coverage": 0.8333,
+            "status_counts": {
+              "extracted": 5,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "dob": {
+            "target_count": 0,
+            "predicted": 5,
+            "correct": 0,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": null,
+            "precision": 0.0,
+            "recall": null,
+            "coverage": 0.8333,
+            "status_counts": {
+              "extracted": 5,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "gender": {
+            "target_count": 0,
+            "predicted": 5,
+            "correct": 0,
+            "incorrect": 0,
+            "false_positives": 5,
+            "missing": 1,
+            "exact_accuracy": null,
+            "precision": 0.0,
+            "recall": null,
+            "coverage": 0.8333,
+            "status_counts": {
+              "extracted": 5,
+              "abstained": 0,
+              "not_found": 1,
+              "rejected_checksum": 0
+            }
+          },
+          "aadhaar": {
+            "target_count": 0,
+            "predicted": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "false_positives": 0,
+            "missing": 6,
+            "exact_accuracy": null,
+            "precision": 1.0,
+            "recall": null,
+            "coverage": 0.0,
+            "status_counts": {
+              "extracted": 0,
+              "abstained": 1,
+              "not_found": 3,
+              "rejected_checksum": 2
+            }
+          }
+        },
+        "performance": {
+          "total_latency_sec": 6.0556,
+          "avg_latency_sec": 1.0093,
+          "median_latency_sec": 1.0704,
+          "p95_latency_sec": 1.2964
+        },
+        "per_document": [
+          {
+            "doc_id": "synth_015",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_severe_blur",
+            "is_extractable": false,
+            "doc_status": "abstained",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "no_ocr_text_detected"
+            ],
+            "latency_sec": 0.5177,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 0.95,
+              "mean_brightness": 227.54,
+              "contrast_std": 31.84,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "dob": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "gender": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_ocr_text"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_016",
+            "category": "ocr_failure",
+            "scenario": "ocr_failure_occluded_digits",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:not_found"
+            ],
+            "latency_sec": 0.9651,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1408.0,
+              "mean_brightness": 225.18,
+              "contrast_std": 55.51,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 79.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_aadhaar_candidate"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_017",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_single_digit",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:rejected_checksum",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.1757,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1445.32,
+              "mean_brightness": 227.2,
+              "contrast_std": 51.98,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 89.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 91.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "rejected_checksum",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": false,
+                "reason": "verhoeff_checksum_failed"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_018",
+            "category": "invalid_identifier",
+            "scenario": "invalid_verhoeff_transposition",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:rejected_checksum",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.2464,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1414.39,
+              "mean_brightness": 227.4,
+              "contrast_std": 51.67,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 76.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "rejected_checksum",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 95.33,
+                "verhoeff_valid": false,
+                "reason": "verhoeff_checksum_failed"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_019",
+            "category": "invalid_identifier",
+            "scenario": "invalid_length_11_digits",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:abstained",
+              "aadhaar:verhoeff_invalid"
+            ],
+            "latency_sec": 1.2964,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1399.75,
+              "mean_brightness": 227.64,
+              "contrast_std": 51.27,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 87.5,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 92.67,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "abstained",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": false,
+                "reason": "low_ocr_confidence"
+              }
+            }
+          },
+          {
+            "doc_id": "synth_020",
+            "category": "invalid_identifier",
+            "scenario": "invalid_masked_identifier",
+            "is_extractable": false,
+            "doc_status": "partial",
+            "needs_manual_review": true,
+            "review_reason_codes": [
+              "aadhaar:not_found"
+            ],
+            "latency_sec": 0.8543,
+            "quality": {
+              "width": 1035,
+              "height": 650,
+              "laplacian_variance": 1438.79,
+              "mean_brightness": 227.38,
+              "contrast_std": 51.74,
+              "skew_angle_deg": 0.0
+            },
+            "fields": {
+              "name": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 90.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "dob": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 93.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "gender": {
+                "has_target": true,
+                "status": "extracted",
+                "prediction_present": true,
+                "matched": false,
+                "confidence": 96.0,
+                "verhoeff_valid": null,
+                "reason": ""
+              },
+              "aadhaar": {
+                "has_target": true,
+                "status": "not_found",
+                "prediction_present": false,
+                "matched": false,
+                "confidence": 0.0,
+                "verhoeff_valid": null,
+                "reason": "no_aadhaar_candidate"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

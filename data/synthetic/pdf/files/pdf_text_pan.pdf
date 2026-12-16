@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 464 >>
+stream
+BT
+/F1 13 Tf
+1 0 0 1 54 750 Tm (SYNTHETIC PDF FIXTURE - INVALID TEST CARD ONLY) Tj
+1 0 0 1 54 726 Tm (INCOME TAX DEPARTMENT) Tj
+1 0 0 1 54 702 Tm (GOVT. OF INDIA) Tj
+1 0 0 1 54 678 Tm (Permanent Account Number) Tj
+1 0 0 1 54 654 Tm (ABCDE1234F) Tj
+1 0 0 1 54 630 Tm (Name) Tj
+1 0 0 1 54 606 Tm (ROHAN TESTCARD) Tj
+1 0 0 1 54 582 Tm (Father's Name) Tj
+1 0 0 1 54 558 Tm (SURESH TESTCARD) Tj
+1 0 0 1 54 534 Tm (Date of Birth) Tj
+1 0 0 1 54 510 Tm (18/07/1991) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+825
+%%EOF

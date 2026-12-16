@@ -1,11 +1,11 @@
 """Per-image pipeline + CLI. Writes normalized CSV and raw OCR JSONL (both PII: keep in
 gitignored output/). Terminal output never contains extracted values."""
 import argparse
+import csv
 import json
 import os
 
 import cv2
-import pandas as pd
 
 from . import config
 from .extractors.aadhaar import find_digit_runs, vote
@@ -110,7 +110,11 @@ def main(argv=None):
             rawf.write(json.dumps(raw, ensure_ascii=False) + "\n")
             filled = sum(bool(row[k]) for k in ("name", "dob", "aadhaar", "gender"))
             print(f"[{i}/{len(files)}] {f}: {filled}/4 fields, aadhaar={row['aadhaar_status']}")
-    pd.DataFrame(rows, columns=COLUMNS, dtype=str).to_csv(a.out, index=False)
+    with open(a.out, "w", encoding="utf-8", newline="") as outf:
+        writer = csv.DictWriter(outf, fieldnames=COLUMNS, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({k: "" if row.get(k) is None else str(row.get(k)) for k in COLUMNS})
     print(f"Saved {len(rows)} rows -> {a.out}")
 
 

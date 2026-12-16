@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 664 >>
+stream
+BT
+/F1 12 Tf
+1 0 0 1 42 745 Tm (SYNTHETIC INVALID MRZ PASSPORT - TEST DATA ONLY) Tj
+/F1 12 Tf
+1 0 0 1 42 721 Tm (REPUBLIC OF INDIA) Tj
+/F1 12 Tf
+1 0 0 1 42 697 Tm (Passport No.: X9988776) Tj
+/F1 12 Tf
+1 0 0 1 42 673 Tm (Surname: SHARMA) Tj
+/F1 12 Tf
+1 0 0 1 42 649 Tm (Given Name\(s\): DEV) Tj
+/F1 12 Tf
+1 0 0 1 42 625 Tm (Nationality: IND) Tj
+/F1 12 Tf
+1 0 0 1 42 601 Tm (Sex: M) Tj
+/F1 12 Tf
+1 0 0 1 42 577 Tm (Date of Birth: 10/02/1991) Tj
+/F1 12 Tf
+1 0 0 1 42 553 Tm (Date of Expiry: 15/05/2031) Tj
+/F2 9.5 Tf
+1 0 0 1 42 529 Tm (P<INDSHARMA<<DEV<<<<<<<<<<<<<<<<<<<<<<<<<<<<) Tj
+/F2 9.5 Tf
+1 0 0 1 42 511 Tm (X9988776<2IND9102103M3105157<<<<<<<<<<<<<<<3) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000321 00000 n 
+0000001035 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1103
+%%EOF

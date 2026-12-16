@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8008}:8008"
+    environment:
+      APP_ENV: production
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8008"
+      LOCAL_API_TOKEN: ${LOCAL_API_TOKEN:?Set LOCAL_API_TOKEN in environment before starting}
+      ALLOWED_EXTENSION_IDS: ${ALLOWED_EXTENSION_IDS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped

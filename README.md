@@ -1,22 +1,21 @@
-# Aadhaar Evidence Extractor
+# Document AI Pipeline — Privacy-First Local Document Extractor
 
-Lightweight, local-first FastAPI service and deterministic OCR pipeline for extracting structured fields (**Name**, **DOB**, **Gender**, **Aadhaar Number**) from Aadhaar card images using **OpenCV**, **Tesseract OCR**, and **Verhoeff checksum validation**.
+Local-first multi-document information extraction system combining a **Chrome Extension (`extension/`)**, a **FastAPI backend (`127.0.0.1:8008`)**, deterministic validators, OpenCV + Tesseract OCR, scoped RapidOCR PP-OCRv5 EN Passport MRZ fallback, optional lazy-loaded GLiNER semantic extraction (`urchade/gliner_multi-v2.1`), and `pypdf`/`pypdfium2` PDF support.
 
-All image processing and OCR run locally—no uploaded images or extracted PII are sent to external APIs or persisted to disk.
+**Architecture:** `Chrome Extension (Manifest V3) -> Local FastAPI Backend (http://127.0.0.1:8008) -> OCR & Deterministic/Semantic Extraction Pipeline`
+
+All document processing runs locally on your machine — no uploaded documents or extracted PII are transmitted to external APIs or stored persistently by default.
 
 ---
 
-## Features
+## Supported Documents & Inputs
 
-- **Image validation & preprocessing:** EXIF orientation correction, size/blank checks, sharpness/blur diagnostics, Hough skew correction (`>= 2°`), denoising, and height-aware digit-crop preprocessing ([`src/preprocessing/image_processing.py`](src/preprocessing/image_processing.py)).
-- **Layout-aware Tesseract OCR:** Groups tokens by `(block_num, par_num, line_num)` to prevent cross-block line merging, with sparse-text (`--psm 11`) fallback ([`src/ocr/tesseract_engine.py`](src/ocr/tesseract_engine.py)).
-- **Deterministic field extraction:**
-  - **DOB:** Supports `DD/MM/YYYY`, `DD-MM-YYYY`, and `Year of Birth: YYYY`, deprioritizes `Issue`/`Download` dates ([`src/extraction/dob.py`](src/extraction/dob.py)).
-  - **Gender:** Word-boundary matching checking `Female` before `Male` ([`src/extraction/gender.py`](src/extraction/gender.py)).
-  - **Name:** Guardian/header filtering and single-word name support ([`src/extraction/name.py`](src/extraction/name.py)).
-  - **Aadhaar Number:** Digit-crop re-OCR + bottom-strip fallback + Verhoeff validation ([`src/validation/verhoeff.py`](src/validation/verhoeff.py), [`src/extraction/aadhaar.py`](src/extraction/aadhaar.py)).
-- **Separate confidence & checksum indicators:** OCR confidence (`0–100`) and `verhoeff_valid` (`true` / `false` / `null`) are returned independently alongside `needs_manual_review` and `review_reasons`.
-- **FastAPI backend + simple upload UI:** `GET /` (browser upload form), `POST /extract`, and `GET /health` ([`src/api/app.py`](src/api/app.py)).
+- **Document Types:** Aadhaar cards, PAN cards, Resumes (full semantic extraction requires optional GLiNER in native Python `.venv`), Education & Professional Certificates, and Indian Passports (ICAO TD3 MRZ parsing & check digits).
+- **Input Formats:** `PNG`, `JPG`, `JPEG`, and `PDF` (embedded text-layer PDFs and rasterized image-only PDFs, including multi-page Resume PDFs).
+- **Key Safeguards:**
+  - Strict Verhoeff (`Aadhaar`), regex (`PAN`), date guardrails, and ICAO TD3 4x check digits (`Passport`).
+  - Independent confidence metadata (`ocr_pct`, `rapidocr_pct`, `model_score`, `pdf_text`) kept separate from checksum validity (`confidence_calibration_report.md`).
+  - Browser popup & web UI (`GET /`, `POST /extract`, `POST /extract-document`, `GET /health`) supporting editable extracted fields and local JSON export.
 
 ---
 
@@ -27,21 +26,45 @@ All image processing and OCR run locally—no uploaded images or extracted PII a
 
 ---
 
-## Local Setup & Execution
+## Local Setup & Quick Start
+
+All document extraction runs locally on `127.0.0.1:8008` (no cloud uploads).
+
+### Windows (`start.bat` or Standalone Executable)
+
+1. **Install Tesseract OCR (`eng` traineddata):** Install to `C:\Program Files\Tesseract-OCR\` (or add `tesseract` to `PATH` / set `TESSERACT_CMD`).
+2. **Source Startup (Recommended — full pipeline + optional GLiNER/RapidOCR):**
+   Double-click [`start.bat`](start.bat) (or run `start.bat` from Command Prompt/PowerShell). On first launch it verifies Python 3.12 / `.venv` and dependencies, generates a persistent `LOCAL_API_TOKEN` in `.env` (never overwriting an existing `.env` token or printing it to console), checks port `8008` without killing existing processes, and starts the backend on `http://127.0.0.1:8008`.
+3. **Standalone Windows Executable (`dist/DocumentAI/DocumentAI.exe`):**
+   Built via `.\.venv\Scripts\pyinstaller.exe --noconfirm --clean DocumentAI.spec` (directory-based `--onedir` build). Double-clicking `dist\DocumentAI\DocumentAI.exe` creates/reuses `.env` alongside `DocumentAI.exe`, bundles `pypdfium2`/PDFium and optional RapidOCR PP-OCRv5 EN Passport MRZ fallback checkpoints (if present at build time), and intentionally excludes PyTorch/GLiNER (`Resume` uploads return `status="semantic_unavailable"` gracefully). Target hosts still require **Tesseract OCR** (`eng`).
+
+### macOS & Linux (`start.sh`)
+
+1. **Install prerequisites:** Python 3.12 + Tesseract OCR:
+   - macOS: `brew install python@3.12 tesseract`
+   - Ubuntu/Debian: `sudo apt-get update && sudo apt-get install -y python3.12 python3.12-venv tesseract-ocr tesseract-ocr-eng libglib2.0-0`
+2. **Run:** `chmod +x start.sh && ./start.sh` (creates `.venv`, installs `requirements.txt`, generates/reuses persistent `.env` token, checks port `8008`, and starts on `127.0.0.1:8008`).
+3. **Platform Notice:** Native macOS/Linux source execution and native macOS/Linux PyInstaller binaries have **not** been tested on target macOS/Linux hosts (only shell syntax was verified via `bash -n start.sh`).
+
+### Chrome Extension Setup & Token Persistence
+
+1. Start the local backend (`start.bat`, `start.sh`, or `DocumentAI.exe`).
+2. Open Chrome -> `chrome://extensions` -> enable **Developer mode** -> click **Load unpacked** and select [`extension/`](extension/).
+3. Open `.env`, copy the generated `LOCAL_API_TOKEN` value once, open the extension popup, and paste it into the token box (stored locally in extension `localStorage` so subsequent sessions reuse it automatically unless extension storage is cleared or the extension is reinstalled).
+4. Select a `PNG`, `JPG`, `JPEG`, or `PDF` document, click **Extract Document**, inspect/edit fields (paying attention to manual-review flags and `pdf_text`/`ocr_pct`/`rapidocr_pct`/`model_score` notes), and export with **Download JSON**.
+
+### Privacy, Token Scope & Extraction Limitations
+
+- **Local-only secret scope:** `.env` holds `LOCAL_API_TOKEN` and is gitignored (`never commit or share it`). `LOCAL_API_TOKEN` defends against unauthorized browser-origin requests (`Host`/`Origin`/`X-Local-Token` checks), **not** against malware or another process running under the same OS user account.
+- **Manual review & model boundaries:** OCR confidence and GLiNER scores do not prove correctness; manually review extracted values before use. GLiNER is optional (`Resume` + fallback), RapidOCR is scoped strictly to Passport MRZ fallback, and Docker remains a separate minimal Tesseract-only deployment (see [Docker Deployment](#docker-deployment)).
+
+### Manual Uvicorn / Python Execution
 
 ```powershell
-# 1. Create and activate virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Run the FastAPI server
-uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m src.server --ensure-token
 ```
 
-Open `http://127.0.0.1:8000/` in a browser to upload an image and view extracted fields, confidence scores, and manual-review indicators.
+Or open `http://127.0.0.1:8008/` directly in a browser for the local web upload UI (`GET /health` returns readiness without exposing secrets).
 
 ---
 
@@ -105,12 +128,33 @@ See [`.env.example`](.env.example) for all supported variables:
 
 ---
 
+## Evaluation Scope & Known Limitations
+
+1. **Aadhaar Real-Document Evidence:** Real-document accuracy is measured only on eight reused, in-sample anonymized Aadhaar cards (`aadhar/`) and is not an independent validation set.
+2. **PAN, Resume, Certificate & Passport Evidence:** Evaluated on synthetic fixtures ([`data/synthetic/`](data/README.md)) only; real-world accuracy has not been measured for these document types.
+3. **Confidence vs Correctness:** OCR confidence and GLiNER model scores do not guarantee correctness (`reports/confidence_calibration_report.md`).
+4. **Manual Verification:** Always manually review extracted values before relying on or exporting them.
+5. **Windows Packaged Executable (`DocumentAI.exe`):** Intentionally excludes PyTorch/GLiNER (`Resume` semantic extraction returns `status="semantic_unavailable"` gracefully) and requires **Tesseract OCR** (`eng`) installed separately on the host.
+6. **macOS / Linux Startup (`start.sh`):** Source-based only and **runtime-unverified** on target macOS/Linux machines (`bash -n start.sh` syntax-checked on Windows).
+7. **Chrome Extension Dependency:** The Chrome extension requires the local backend running on `127.0.0.1:8008` and performs no standalone OCR or ML inference in the browser.
+
+---
+
+## Distribution Status & Maintenance
+
+- **Chrome Extension:** Ready and verified for local **unpacked installation** via `chrome://extensions` (`extension/`); Chrome Web Store listing, privacy disclosures, permissions rationale, and ZIP build are prepared ([`docs/CHROME_WEB_STORE_LISTING.md`](docs/CHROME_WEB_STORE_LISTING.md)) with Store submission **deferred** pending developer account setup, hosted privacy policy URL, visual screenshots, and companion-app policy review.
+- **Windows Executable & Source Launchers:** Verified on Windows 11 (`start.bat` and `dist/DocumentAI/DocumentAI.exe`; [`reports/packaging_report.md`](reports/packaging_report.md)).
+- **Docker:** Separate minimal Tesseract-only deployment (`Dockerfile`, `docker-compose.yml`; excludes GLiNER and RapidOCR; daemon unavailable during verification).
+- **Maintenance & Releases:** See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
+
+---
+
 ## Running Tests
 
-Run the core unit, extractor, and API tests against the synthetic fixtures ([`data/synthetic/`](data/README.md)):
+Run the complete test suite (`pytest`) against the frozen synthetic fixtures ([`data/synthetic/`](data/README.md)):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/test_verhoeff.py tests/test_extractors.py tests/test_api.py -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ---
@@ -125,3 +169,11 @@ docker run --rm -p 8000:8000 -e APP_ENV=production aadhaar-extractor:latest
 ```
 
 Then visit `http://127.0.0.1:8000/` or probe `http://127.0.0.1:8000/health`.
+
+### Docker vs Native Capabilities
+
+The Docker image (`Dockerfile` + `requirements.txt`) is a **minimal Tesseract-only deployment** (`python:3.12-slim`, `tesseract-ocr`, `pypdf`, `pypdfium2`, OpenCV, FastAPI/Uvicorn):
+
+- **Supported in minimal Docker:** Aadhaar (image & text-layer PDF), PAN (image & text-layer PDF), Certificate (image & text-layer PDF), Text-layer PDF Passports, and VIZ fields on image-only Passports.
+- **Excluded in minimal Docker — GLiNER Resume extraction (native `.venv` only):** PyTorch/Transformers/`gliner` (`urchade/gliner_multi-v2.1`) are intentionally excluded to avoid adding ~1.7 GiB of runtime packages and model weights and ~2.1–2.7 GiB peak RAM overhead. Evaluating `gliner` ONNX/INT8 export did not bypass PyTorch because `gliner` unconditionally imports `torch` even in ONNX Runtime mode and has not been integrated. In Docker, Resume uploads return `status="semantic_unavailable"` (`gliner_status="unavailable"`, `needs_manual_review=True`) with deterministic contact/demographic fallback fields preserved.
+- **Excluded in minimal Docker — RapidOCR Passport MRZ fallback (native `.venv` only):** `rapidocr`, `onnxruntime`, and the explicitly configured PP-OCRv5 EN checkpoints (`13.08 MiB`, not bundled in the `rapidocr` PyPI wheel) are intentionally omitted from the minimal Docker image (`~117 MiB` on disk plus ~468–579 MiB ONNX Runtime RSS overhead; live container builds remain unverified where Docker daemon is unavailable). In Docker, image-only Passports run Tesseract-only: if Tesseract fails TD3 MRZ validation, `rapidocr_mrz_fallback_unavailable` is recorded in `review_reasons` and `needs_manual_review=True` is set.

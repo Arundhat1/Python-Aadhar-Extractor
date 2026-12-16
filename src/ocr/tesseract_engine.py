@@ -41,6 +41,28 @@ class OcrLine:
     line_num: int
 
 
+@dataclass(frozen=True)
+class OcrBlock:
+    """Ordered OCR block preserving Tesseract block boundaries and geometry."""
+
+    block_num: int
+    bbox: tuple[int, int, int, int]
+    lines: tuple[OcrLine, ...]
+    mean_conf: float
+    text: str
+
+
+@dataclass(frozen=True)
+class OcrDocument:
+    """Full structured OCR output preserving image bounds, blocks, lines, and tokens."""
+
+    lines: list[OcrLine]
+    tokens: list[OcrToken]
+    blocks: list[OcrBlock]
+    image_width: int
+    image_height: int
+
+
 def configure_pytesseract(config: AppConfig = DEFAULT_CONFIG) -> None:
     """Configure pytesseract binary path if resolved outside system PATH."""
     if config.tesseract_cmd:
@@ -61,12 +83,31 @@ def _clean_token(text: object) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def run_full_ocr(
+def _build_line(tokens: tuple[OcrToken, ...], block_num: int, par_num: int, line_num: int) -> OcrLine:
+    joined = " ".join(t.text for t in tokens)
+    valid_confs = [t.conf for t in tokens if t.conf >= 0.0]
+    mean_conf = sum(valid_confs) / len(valid_confs) if valid_confs else 0.0
+    x1 = min(t.left for t in tokens)
+    y1 = min(t.top for t in tokens)
+    x2 = max(t.left + t.width for t in tokens)
+    y2 = max(t.top + t.height for t in tokens)
+    return OcrLine(
+        text=joined,
+        mean_conf=round(mean_conf, 2),
+        bbox=(x1, y1, x2, y2),
+        tokens=tokens,
+        block_num=block_num,
+        par_num=par_num,
+        line_num=line_num,
+    )
+
+
+def run_structured_ocr(
     image: np.ndarray,
     config: AppConfig = DEFAULT_CONFIG,
     psm: int = 3,
-) -> tuple[list[OcrLine], list[OcrToken]]:
-    """Run Tesseract word-level OCR and group tokens into reading-order lines."""
+) -> OcrDocument:
+    """Run Tesseract image_to_data and preserve word/line/block geometry."""
     configure_pytesseract(config)
     tess_cfg = f"--oem 3 --psm {psm}"
     data = pytesseract.image_to_data(
@@ -101,30 +142,54 @@ def run_full_ocr(
         line_buckets.setdefault(key, []).append(token)
 
     lines: list[OcrLine] = []
+    block_buckets: dict[int, list[OcrLine]] = {}
     for key, grp in line_buckets.items():
         grp_sorted = tuple(sorted(grp, key=lambda t: (t.left, t.word_num)))
-        joined = " ".join(t.text for t in grp_sorted)
-        valid_confs = [t.conf for t in grp_sorted if t.conf >= 0.0]
-        mean_conf = sum(valid_confs) / len(valid_confs) if valid_confs else 0.0
-        x1 = min(t.left for t in grp_sorted)
-        y1 = min(t.top for t in grp_sorted)
-        x2 = max(t.left + t.width for t in grp_sorted)
-        y2 = max(t.top + t.height for t in grp_sorted)
-        lines.append(
-            OcrLine(
-                text=joined,
-                mean_conf=round(mean_conf, 2),
-                bbox=(x1, y1, x2, y2),
-                tokens=grp_sorted,
-                block_num=key[0],
-                par_num=key[1],
-                line_num=key[2],
+        ocr_line = _build_line(grp_sorted, key[0], key[1], key[2])
+        lines.append(ocr_line)
+        block_buckets.setdefault(key[0], []).append(ocr_line)
+
+    # Default top-to-bottom, left-to-right ordering for backward compatibility.
+    lines.sort(key=lambda ln: (ln.bbox[1], ln.bbox[0]))
+
+    blocks: list[OcrBlock] = []
+    for block_num, b_lines in block_buckets.items():
+        b_sorted = tuple(sorted(b_lines, key=lambda ln: (ln.bbox[1], ln.bbox[0])))
+        bx1 = min(ln.bbox[0] for ln in b_sorted)
+        by1 = min(ln.bbox[1] for ln in b_sorted)
+        bx2 = max(ln.bbox[2] for ln in b_sorted)
+        by2 = max(ln.bbox[3] for ln in b_sorted)
+        confs = [ln.mean_conf for ln in b_sorted if ln.mean_conf > 0.0]
+        b_conf = round(sum(confs) / len(confs), 2) if confs else 0.0
+        blocks.append(
+            OcrBlock(
+                block_num=block_num,
+                bbox=(bx1, by1, bx2, by2),
+                lines=b_sorted,
+                mean_conf=b_conf,
+                text="\n".join(ln.text for ln in b_sorted),
             )
         )
+    blocks.sort(key=lambda blk: (blk.bbox[1], blk.bbox[0]))
 
-    # Sort visually top-to-bottom, then left-to-right.
-    lines.sort(key=lambda ln: (ln.bbox[1], ln.bbox[0]))
-    return lines, tokens
+    img_h, img_w = image.shape[:2]
+    return OcrDocument(
+        lines=lines,
+        tokens=tokens,
+        blocks=blocks,
+        image_width=int(img_w),
+        image_height=int(img_h),
+    )
+
+
+def run_full_ocr(
+    image: np.ndarray,
+    config: AppConfig = DEFAULT_CONFIG,
+    psm: int = 3,
+) -> tuple[list[OcrLine], list[OcrToken]]:
+    """Run Tesseract word-level OCR and group tokens into reading-order lines."""
+    doc = run_structured_ocr(image, config=config, psm=psm)
+    return doc.lines, doc.tokens
 
 
 def run_digit_ocr(

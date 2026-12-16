@@ -46,6 +46,10 @@ class SemanticFieldResult:
     manual_review_required: bool
     ocr_confidence: float | None = None
     reason: str = ""
+    deterministic_candidate: str | None = None
+    semantic_candidate: str | None = None
+    selected_source: str = "none"  # deterministic | semantic | agreed | none
+    disagreement: bool = False
     candidates: tuple[SemanticSpan, ...] = ()
 
     def to_dict(self) -> dict[str, object]:

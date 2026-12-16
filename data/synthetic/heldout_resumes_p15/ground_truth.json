@@ -1,0 +1,82 @@
+[
+  {
+    "doc_id": "p15_two_col_resume",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout_resumes_p15/images/p15_two_col_resume.png",
+    "layout_challenge": "Two-column resume with left sidebar (contact, skills, education) and vertically overlapping right column (experience, key projects, awards).",
+    "expected_fields": {
+      "person.name": "Rohan Deshmukh",
+      "person.phone": "+91 9823456710",
+      "person.email": "rohan.deshmukh@example.org",
+      "person.address": "48 FC Road, Pune 411004",
+      "education.qualification": "B.Tech",
+      "education.department": "Computer Engineering",
+      "education.institution": "Pune Synthetic Institute of Technology",
+      "employment.designation": "Senior Backend Engineer",
+      "employment.company": "Sahyadri Cloud Systems Pvt Ltd",
+      "employment.experience": "4 years"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  },
+  {
+    "doc_id": "p15_table_resume",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout_resumes_p15/images/p15_table_resume.png",
+    "layout_challenge": "Table-based resume with separate left period column and right description column, multiple employers/schools, and misleading header/certification dates.",
+    "expected_fields": {
+      "person.name": "Meera Krishnan",
+      "person.address": "19 Besant Avenue, Chennai 600090",
+      "person.phone": "9840112233",
+      "person.email": "meera.krishnan@example.net",
+      "employment.designation": "Data Platform Engineer",
+      "employment.company": "Coromandel Analytics",
+      "employment.experience": "4 years",
+      "education.qualification": "Bachelor of Engineering",
+      "education.department": "Computer Science",
+      "education.institution": "Chennai Demo Technological University"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  },
+  {
+    "doc_id": "p15_mixed_layout_resume",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout_resumes_p15/images/p15_mixed_layout_resume.png",
+    "layout_challenge": "Mixed layout: full-width profile header, two-column middle band (skills+education vs certifications+awards), followed by full-width en-dash date-prefixed experience and projects.",
+    "expected_fields": {
+      "person.name": "Siddharth Nair",
+      "person.phone": "+91 9895001122",
+      "person.email": "siddharth.nair@example.org",
+      "person.address": "24 MG Road, Kochi 682016",
+      "education.qualification": "Master of Science",
+      "education.department": "Applied Statistics",
+      "education.institution": "Cochin Synthetic University",
+      "employment.designation": "ML Operations Engineer",
+      "employment.company": "Backwater Systems",
+      "employment.experience": "4 years"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  },
+  {
+    "doc_id": "p15_section_date_stress",
+    "expected_document_type": "resume",
+    "image_path": "data/synthetic/heldout_resumes_p15/images/p15_section_date_stress.png",
+    "layout_challenge": "Section and date stress case with EXPERIENCE, EDUCATION, PROJECTS, CERTIFICATIONS, AWARDS; month-year date-prefixed roles and multiple decoy project/certification/award dates.",
+    "expected_fields": {
+      "person.name": "Ananya Kulkarni",
+      "person.phone": "+91 9764008899",
+      "person.email": "ananya.kulkarni@example.in",
+      "person.address": "81 Bhandarkar Road, Nagpur 440010",
+      "employment.designation": "Lead Quality Engineer",
+      "employment.company": "Vidarbha Precision Tech",
+      "employment.experience": "4 years",
+      "education.qualification": "MCA",
+      "education.department": "Software Engineering",
+      "education.institution": "Nagpur Synthetic Institute"
+    },
+    "is_synthetic": true,
+    "frozen": true
+  }
+]
