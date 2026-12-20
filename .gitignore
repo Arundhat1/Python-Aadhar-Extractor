@@ -29,13 +29,15 @@ reports/*.csv
 # Credentials and local secrets
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 secrets/
 
-# Python environments and caches
+# Python environments, build metadata, and caches
 .venv/
 venv/
+*.egg-info/
 __pycache__/
 *.py[cod]
 *$py.class

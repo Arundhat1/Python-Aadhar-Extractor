@@ -74,9 +74,12 @@ def _find_spatial_value_line(
     """Find the spatially closest value line directly below or right of a PAN label."""
     lbl = lines[label_idx]
     lx1, ly1, lx2, ly2 = lbl.bbox
+    if lx2 <= lx1 or ly2 <= ly1:
+        return None
     lbl_h = max(12, ly2 - ly1)
     lbl_yc = (ly1 + ly2) / 2.0
-    page_w = max((ln.bbox[2] for ln in lines), default=800)
+    valid_right_edges = [ln.bbox[2] for ln in lines if ln.bbox[2] > ln.bbox[0] and ln.bbox[3] > ln.bbox[1]]
+    page_w = max(valid_right_edges, default=800)
     excluded = excluded_indices or set()
 
     best_idx: int | None = None
@@ -88,6 +91,8 @@ def _find_spatial_value_line(
         if _is_pan_label_only(cand.text):
             continue
         cx1, cy1, cx2, cy2 = cand.bbox
+        if cx2 <= cx1 or cy2 <= cy1:
+            continue
         cand_yc = (cy1 + cy2) / 2.0
 
         # Case 1: Directly below label and horizontally aligned

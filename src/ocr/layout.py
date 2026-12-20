@@ -42,10 +42,20 @@ class LayoutDocument:
     text: str
 
 
-def split_wide_line_gaps(lines: list[OcrLine]) -> list[OcrLine]:
-    """Split lines where wide horizontal gaps indicate merged multi-column segments."""
+def split_wide_line_gaps(
+    lines: list[OcrLine],
+    *,
+    image_width: int | None = None,
+) -> list[OcrLine]:
+    """Split lines where image-relative horizontal gaps indicate merged multi-column segments.
+
+    Uses image/content-width ratios, median token height, and baseline intra-line word
+    spacing rather than an arbitrary fixed pixel cutoff, while preserving narrow
+    single-column layouts and key/value label lines.
+    """
     if not lines:
         return []
+
     heights = [
         tok.height
         for ln in lines
@@ -53,7 +63,30 @@ def split_wide_line_gaps(lines: list[OcrLine]) -> list[OcrLine]:
         if tok.height > 0
     ]
     med_h = statistics.median(heights) if heights else 18.0
-    gap_threshold = max(55.0, med_h * 3.2)
+
+    valid_x = [(ln.bbox[0], ln.bbox[2]) for ln in lines if ln.bbox[2] > ln.bbox[0]]
+    content_w = (max(x2 for _, x2 in valid_x) - min(x1 for x1, _ in valid_x)) if valid_x else 0
+    ref_w = max(content_w, int(image_width)) if image_width and image_width > 0 else content_w
+    if ref_w <= 0 or (ref_w / max(med_h, 1.0)) < 26.0:
+        return list(lines)
+
+    intra_gaps: list[float] = []
+    for ln in lines:
+        if len(ln.tokens) < 2:
+            continue
+        sorted_toks = tuple(sorted(ln.tokens, key=lambda t: (t.left, t.word_num)))
+        for prev, tok in zip(sorted_toks, sorted_toks[1:]):
+            g = tok.left - (prev.left + prev.width)
+            if g > 0:
+                intra_gaps.append(float(g))
+
+    normal_gaps = [g for g in intra_gaps if g <= med_h * 2.5]
+    if normal_gaps:
+        word_gap_base = statistics.median(normal_gaps)
+    else:
+        word_gap_base = med_h * 0.45
+
+    gap_threshold = max(ref_w * 0.14, med_h * 3.0, word_gap_base * 4.0)
 
     out: list[OcrLine] = []
     for ln in lines:
@@ -65,7 +98,8 @@ def split_wide_line_gaps(lines: list[OcrLine]) -> list[OcrLine]:
         for tok in sorted_toks[1:]:
             prev = groups[-1][-1]
             gap = tok.left - (prev.left + prev.width)
-            if gap >= gap_threshold:
+            is_label_prefix = len(groups[-1]) <= 3 and prev.text.rstrip().endswith((":", "|"))
+            if gap >= gap_threshold and not is_label_prefix:
                 groups.append([tok])
             else:
                 groups[-1].append(tok)
@@ -329,7 +363,8 @@ def reconstruct_resume_layout(
             text="",
         )
 
-    lines = split_wide_line_gaps(raw_lines)
+    img_w = ocr_source.image_width if isinstance(ocr_source, OcrDocument) else None
+    lines = split_wide_line_gaps(raw_lines, image_width=img_w)
     lines = _merge_table_date_rows(lines)
     lines.sort(key=lambda ln: (ln.bbox[1], ln.bbox[0]))
 

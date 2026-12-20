@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Document AI Pipeline — Privacy-First Local Document Extractor
 
 Local-first multi-document information extraction system combining a **Chrome Extension (`extension/`)**, a **FastAPI backend (`127.0.0.1:8008`)**, deterministic validators, OpenCV + Tesseract OCR, scoped RapidOCR PP-OCRv5 EN Passport MRZ fallback, optional lazy-loaded GLiNER semantic extraction (`urchade/gliner_multi-v2.1`), and `pypdf`/`pypdfium2` PDF support.
@@ -48,10 +49,12 @@ All document extraction runs locally on `127.0.0.1:8008` (no cloud uploads).
 
 ### Chrome Extension Setup & Token Persistence
 
-1. Start the local backend (`start.bat`, `start.sh`, or `DocumentAI.exe`).
-2. Open Chrome -> `chrome://extensions` -> enable **Developer mode** -> click **Load unpacked** and select [`extension/`](extension/).
-3. Open `.env`, copy the generated `LOCAL_API_TOKEN` value once, open the extension popup, and paste it into the token box (stored locally in extension `localStorage` so subsequent sessions reuse it automatically unless extension storage is cleared or the extension is reinstalled).
-4. Select a `PNG`, `JPG`, `JPEG`, or `PDF` document, click **Extract Document**, inspect/edit fields (paying attention to manual-review flags and `pdf_text`/`ocr_pct`/`rapidocr_pct`/`model_score` notes), and export with **Download JSON**.
+1. Start the local backend (`start.bat`, `start.sh`, or `dist\DocumentAI\DocumentAI.exe`).
+2. Open Chrome -> `chrome://extensions` -> enable **Developer mode** -> click **Load unpacked** and select [`extension/`](extension/). *(Chrome Web Store submission is currently **deferred** — see [`docs/CHROME_WEB_STORE_LISTING.md`](docs/CHROME_WEB_STORE_LISTING.md); no published Chrome Web Store listing or GitHub Release ZIP exists yet.)*
+3. Open `.env`, copy the auto-generated `LOCAL_API_TOKEN` value once, open the extension popup, and paste it into **Local Token** (saved in extension `localStorage` across sessions unless storage is cleared or the extension is reinstalled).
+   - *Security note:* Automatic token pairing is intentionally omitted to avoid unauthenticated loopback token endpoints or broader permissions (`nativeMessaging`). Optionally pin your unpacked ID via `ALLOWED_EXTENSION_IDS` in `.env`.
+4. Select a `PNG`, `JPG`, `JPEG`, or `PDF` document, click **Extract Document**, review/edit extracted fields (`ocr_pct`, `rapidocr_pct`, `model_score`, `pdf_text`), and export with **Download JSON**.
+   - *Scope note:* **Arbitrary webpage form autofill is not supported.** The extension only handles document selection, local extraction, field review/editing, and JSON export.
 
 ### Privacy, Token Scope & Extraction Limitations
 
@@ -130,21 +133,22 @@ See [`.env.example`](.env.example) for all supported variables:
 
 ## Evaluation Scope & Known Limitations
 
-1. **Aadhaar Real-Document Evidence:** Real-document accuracy is measured only on eight reused, in-sample anonymized Aadhaar cards (`aadhar/`) and is not an independent validation set.
-2. **PAN, Resume, Certificate & Passport Evidence:** Evaluated on synthetic fixtures ([`data/synthetic/`](data/README.md)) only; real-world accuracy has not been measured for these document types.
-3. **Confidence vs Correctness:** OCR confidence and GLiNER model scores do not guarantee correctness (`reports/confidence_calibration_report.md`).
-4. **Manual Verification:** Always manually review extracted values before relying on or exporting them.
-5. **Windows Packaged Executable (`DocumentAI.exe`):** Intentionally excludes PyTorch/GLiNER (`Resume` semantic extraction returns `status="semantic_unavailable"` gracefully) and requires **Tesseract OCR** (`eng`) installed separately on the host.
+1. **Aadhaar Real-Document Evidence:** Real-document accuracy was measured only on eight reused, in-sample anonymized Aadhaar cards (not independent validation). Real Aadhaar images have been removed from the working tree for publication safety.
+2. **PAN, Resume, Certificate & Passport Evidence:** Evaluated on synthetic fixtures ([`data/synthetic/`](data/README.md)) only; real-world accuracy has **not** been measured for these document types.
+3. **Confidence vs Correctness:** OCR confidence and GLiNER scores are uncalibrated indicators (`reports/confidence_calibration_report.md`) and never guarantee correctness.
+4. **Manual Verification:** Always manually review extracted values and review reasons before relying on or exporting them.
+5. **Windows Packaged Executable (`DocumentAI.exe`):** Intentionally excludes PyTorch/GLiNER (`Resume` semantic extraction returns `status="semantic_unavailable"` gracefully) and requires **Tesseract OCR** (`eng`) installed separately on the host. No GitHub Release ZIP is published; build locally via `DocumentAI.spec`.
 6. **macOS / Linux Startup (`start.sh`):** Source-based only and **runtime-unverified** on target macOS/Linux machines (`bash -n start.sh` syntax-checked on Windows).
-7. **Chrome Extension Dependency:** The Chrome extension requires the local backend running on `127.0.0.1:8008` and performs no standalone OCR or ML inference in the browser.
+7. **Chrome Extension Scope:** Requires the local backend running on `127.0.0.1:8008`, performs no standalone browser OCR/ML, and does **not** support arbitrary webpage form autofill.
+8. **Docker Deployment:** Remains a minimal Tesseract-only deployment intentionally excluding GLiNER (`Resume` semantic unavailable) and RapidOCR Passport fallback.
 
 ---
 
 ## Distribution Status & Maintenance
 
-- **Chrome Extension:** Ready and verified for local **unpacked installation** via `chrome://extensions` (`extension/`); Chrome Web Store listing, privacy disclosures, permissions rationale, and ZIP build are prepared ([`docs/CHROME_WEB_STORE_LISTING.md`](docs/CHROME_WEB_STORE_LISTING.md)) with Store submission **deferred** pending developer account setup, hosted privacy policy URL, visual screenshots, and companion-app policy review.
+- **Chrome Extension:** Ready and verified for local **unpacked installation** via `chrome://extensions` (`extension/`). Chrome Web Store listing, privacy disclosures, and permissions rationale are documented in [`docs/CHROME_WEB_STORE_LISTING.md`](docs/CHROME_WEB_STORE_LISTING.md) with Store submission **deferred** (not published).
 - **Windows Executable & Source Launchers:** Verified on Windows 11 (`start.bat` and `dist/DocumentAI/DocumentAI.exe`; [`reports/packaging_report.md`](reports/packaging_report.md)).
-- **Docker:** Separate minimal Tesseract-only deployment (`Dockerfile`, `docker-compose.yml`; excludes GLiNER and RapidOCR; daemon unavailable during verification).
+- **Docker:** Separate minimal Tesseract-only configuration (`Dockerfile`, `docker-compose.yml`; live container builds unverified where host Docker daemon was unavailable).
 - **Maintenance & Releases:** See [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
 
 ---

@@ -8,9 +8,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from src.document_ai import LazyGlinerManager, extract_document_from_bytes
-from src.extraction.pan import extract_pan_fields
-from src.ocr.layout import reconstruct_resume_layout
-from src.ocr.tesseract_engine import OcrLine, OcrToken, run_structured_ocr
+from src.extraction.pan import _find_spatial_value_line, extract_pan_fields
+from src.ocr.layout import (
+    _is_full_width_line,
+    reconstruct_resume_layout,
+    split_wide_line_gaps,
+)
+from src.ocr.tesseract_engine import OcrLine, OcrToken, run_full_ocr, run_structured_ocr
 from src.preprocessing.image_processing import load_image_from_path, preprocess_for_full_ocr
 from src.semantic.experimental_combined import (
     CombinedSemanticExtractor,
@@ -232,3 +236,140 @@ def test_end_to_end_two_column_resume_and_unprefixed_pan_images() -> None:
     assert pan_out.fields["person.name"].value == "ROHAN TESTCARD"
     assert pan_out.fields["person.fathers_name"].value == "SURESH TESTCARD"
     assert pan_out.fields["person.date_of_birth"].value == "18/07/1991"
+
+
+def test_split_wide_line_gaps_preserves_narrow_single_column_and_label_value_lines() -> None:
+    # Narrow 360px single-column image with wide label-to-value gaps (>55px) must stay single-column
+    lines = []
+    for row_idx, (lbl, val) in enumerate(
+        [
+            ("Name:", "Aditi"),
+            ("Phone:", "9876543210"),
+            ("Role:", "Engineer"),
+            ("City:", "Pune"),
+        ],
+        start=1,
+    ):
+        t_left = OcrToken(lbl, 94.0, 20, row_idx * 36, 70, 18, row_idx, 1, 1, 1)
+        t_right = OcrToken(val, 94.0, 155, row_idx * 36, 110, 18, row_idx, 1, 1, 2)
+        lines.append(OcrLine(f"{lbl} {val}", 94.0, (20, row_idx * 36, 265, row_idx * 36 + 18), (t_left, t_right), row_idx, 1, 1))
+
+    split_out = split_wide_line_gaps(lines, image_width=360)
+    assert [ln.text for ln in split_out] == [ln.text for ln in lines]
+
+    layout = reconstruct_resume_layout(lines)
+    assert layout.mode == "single_column"
+    assert layout.column_count == 1
+    assert [ln.text for ln in layout.lines] == [
+        "Name: Aditi",
+        "Phone: 9876543210",
+        "Role: Engineer",
+        "City: Pune",
+    ]
+
+
+def test_split_wide_line_gaps_preserves_wide_intra_column_word_gaps() -> None:
+    # Single-column resume (1000px) with wide ~25-70px justified word gaps must not split,
+    # while a true merged multi-column gap (360px) splits cleanly.
+    justified_tokens = (
+        OcrToken("Built", 92.0, 40, 80, 60, 18, 1, 1, 1, 1),
+        OcrToken("scalable", 92.0, 128, 80, 90, 18, 1, 1, 1, 2),
+        OcrToken("backend", 92.0, 288, 80, 95, 18, 1, 1, 1, 3),  # 70px justified gap
+        OcrToken("services", 92.0, 412, 80, 90, 18, 1, 1, 1, 4),
+    )
+    justified_line = OcrLine(
+        "Built scalable backend services", 92.0, (40, 80, 502, 98), justified_tokens, 1, 1, 1
+    )
+    wide_col_tokens = (
+        OcrToken("CONTACT", 95.0, 40, 140, 100, 18, 2, 1, 1, 1),
+        OcrToken("EDUCATION", 95.0, 500, 140, 120, 18, 2, 1, 1, 2),  # 360px true column gap
+    )
+    merged_col_line = OcrLine(
+        "CONTACT EDUCATION", 95.0, (40, 140, 960, 158), wide_col_tokens, 2, 1, 1
+    )
+
+    out = split_wide_line_gaps([justified_line, merged_col_line], image_width=1000)
+    assert [ln.text for ln in out] == [
+        "Built scalable backend services",
+        "CONTACT",
+        "EDUCATION",
+    ]
+
+
+def test_short_section_header_recognized_as_full_width_divider() -> None:
+    gutters = [(420, 520)]
+    short_hdr = _line("PROJECTS", (390, 220, 550, 244), block_num=3)  # 160px < 0.62*900, spans gutter
+    assert _is_full_width_line(short_hdr, content_w=900, gutters=gutters) is True
+
+    left_only = _line("SKILLS", (40, 220, 140, 244), block_num=2)
+    assert _is_full_width_line(left_only, content_w=900, gutters=gutters) is False
+
+    # End-to-end ordering keeps a section header spanning >=62% content width (or gutter) as divider
+    divider = _line("PROJECTS SUMMARY AND KEY DELIVERABLES", (40, 220, 760, 244), block_num=3)
+    lines = [
+        _line("Left Top A", (40, 40, 320, 62), block_num=1),
+        _line("Left Top B", (40, 80, 320, 102), block_num=1),
+        _line("Right Top A", (540, 40, 880, 62), block_num=2),
+        _line("Right Top B", (540, 80, 880, 102), block_num=2),
+        divider,
+        _line("Left Bot", (40, 270, 320, 292), block_num=4),
+        _line("Left Bot 2", (40, 310, 320, 332), block_num=4),
+        _line("Right Bot", (540, 270, 940, 292), block_num=5),
+        _line("Right Bot 2", (540, 310, 940, 332), block_num=5),
+    ]
+    layout = reconstruct_resume_layout(lines)
+    assert layout.mode == "multi_column"
+    ordered = [ln.text for ln in layout.lines]
+    assert ordered == [
+        "Left Top A",
+        "Left Top B",
+        "Right Top A",
+        "Right Top B",
+        "PROJECTS SUMMARY AND KEY DELIVERABLES",
+        "Left Bot",
+        "Left Bot 2",
+        "Right Bot",
+        "Right Bot 2",
+    ]
+    fw_blocks = [b for b in layout.blocks if b.is_full_width]
+    assert any(b.text == "PROJECTS SUMMARY AND KEY DELIVERABLES" for b in fw_blocks)
+
+
+def test_pan_spatial_rejects_zero_width_zero_height_and_inverted_bboxes() -> None:
+    label = _line("Name", (40, 100, 120, 120), block_num=1)
+    decoy_zero_w = _line("FAKE ZERO WIDTH", (40, 124, 40, 144), block_num=2)
+    decoy_zero_h = _line("FAKE ZERO HEIGHT", (40, 125, 240, 125), block_num=3)
+    decoy_inverted_x = _line("FAKE INVERTED X", (240, 126, 40, 146), block_num=4)
+    decoy_inverted_y = _line("FAKE INVERTED Y", (40, 148, 240, 128), block_num=5)
+    valid_cand = _line("KAVYA VALIDPAN", (42, 160, 270, 182), block_num=6)
+
+    lines = [label, decoy_zero_w, decoy_zero_h, decoy_inverted_x, decoy_inverted_y, valid_cand]
+    matched_idx = _find_spatial_value_line(0, lines)
+    assert matched_idx == 5
+
+    pan_lines = [
+        _line("INCOME TAX DEPARTMENT", (40, 20, 400, 44), block_num=1),
+        _line("Permanent Account Number Card", (40, 52, 420, 74), block_num=1),
+        _line("ABCDE1234F", (40, 78, 220, 96), block_num=1),
+        label,
+        decoy_zero_w,
+        decoy_zero_h,
+        decoy_inverted_x,
+        decoy_inverted_y,
+        valid_cand,
+    ]
+    extracted = extract_pan_fields(pan_lines)
+    assert extracted["name"].value == "KAVYA VALIDPAN"
+    assert _find_spatial_value_line(0, [_line("Name", (100, 100, 100, 120)), valid_cand]) is None
+
+
+def test_run_full_ocr_returns_lines_and_tokens_tuple() -> None:
+    bgr = load_image_from_path(Path("data/synthetic/images/synth_001.png"))
+    gray, _ = preprocess_for_full_ocr(bgr)
+    res = run_full_ocr(gray, psm=3)
+    assert isinstance(res, tuple) and len(res) == 2
+    lines, tokens = res
+    assert isinstance(lines, list) and len(lines) > 0
+    assert isinstance(tokens, list) and len(tokens) > 0
+    assert all(isinstance(ln, OcrLine) for ln in lines)
+    assert all(isinstance(tok, OcrToken) for tok in tokens)

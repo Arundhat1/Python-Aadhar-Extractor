@@ -260,8 +260,19 @@ def test_resume_reports_explicit_error_when_gliner_unavailable() -> None:
     assert body["gliner_status"] == "unavailable"
     assert body["gliner_error"]
     assert body["needs_manual_review"] is True
+    assert "gliner_semantic_model_unavailable" in body["review_reasons"]
     assert body["fields"]["education.institution"]["validation_status"] == "gliner_unavailable"
     assert body["fields"]["education.institution"]["field_status"] == "missing"
+
+    # Deterministic fallback still preserves available Name, Phone, and Email when GLiNER is unavailable
+    for fld in ("person.name", "person.phone", "person.email"):
+        fview = body["fields"][fld]
+        assert fview["value"], f"Expected deterministic fallback for {fld}"
+        assert fview["selected_source"] == "deterministic"
+        assert fview["validation_status"] == "deterministic_only_gliner_unavailable"
+        assert fview["manual_review_required"] is True
+    assert "+91" in body["fields"]["person.phone"]["value"]
+    assert "@" in body["fields"]["person.email"]["value"]
 
 
 def test_upload_validation_jpeg_supported_and_unsupported_rejected() -> None:
